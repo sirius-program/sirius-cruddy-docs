@@ -1,5 +1,7 @@
 # Sirius Builder for Laravel Documentation
 
+- [Tested compatibility and release checklist](RELEASE.md)
+
 - [Install Builder for development and deploy generated CRUD](SETUP.md#production-installation)
 - [Translate generated screens and resource names](LISTING.md#translate-generated-screens)
 - [Use Create and Edit pages or Index dialogs](ACTIONS.md#create-and-edit-forms)

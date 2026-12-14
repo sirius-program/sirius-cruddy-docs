@@ -8,7 +8,7 @@
 - Verify fresh generation followed by `composer install --no-dev` and a fresh PHP process. Cover listing, details, translations, validation, rich-text sanitization, and mutations. Apply this boundary to all remaining phases. Existing generated resources are outside the release scope.
 
 
-Status: Phases 0–14 implemented.
+Status: Phases 0–15 implemented. Local release verification is complete. Publication and deployment require a separate maintainer decision.
 
 Decision date: November 20, 2026.
 
@@ -532,16 +532,16 @@ Acceptance: a developer can install the package, generate either layout, customi
 
 ### Phase 15 — Compatibility verification and release readiness
 
-- [ ] Resolve and run supported PHP/Laravel/Livewire combinations, including minimum and current compatible dependencies.
-- [ ] Verify inspection and CRUD behavior against real MySQL, MariaDB, PostgreSQL, and SQLite services.
-- [ ] Separate valid Composer combinations from unsupported combinations; publish the tested compatibility matrix.
-- [ ] Validate installation from a distributable package without local path-repository assumptions.
-- [ ] Verify generated apps work on PHP 8.3 without depending on newer syntax or the docs app's development toolchain.
-- [ ] Verify publication and override behavior for stubs, configuration, and Sirius skills from the release artifact.
-- [ ] Check route/config caching, generated PHP syntax, dependency availability, and the default command experience in a clean consuming app.
-- [ ] Review failure/recovery behavior and document remaining limitations and upgrade/custom-stub responsibilities.
-- [ ] Finish changelog, release checklist, docs, and minimal package README; run `composer test` in every changed project and all required integration/browser/build checks.
-- [ ] Record readiness evidence. Publishing a package or deploying the docs is a separate owner-instructed action, not an automatic phase side effect.
+- [x] Resolve and run supported PHP/Laravel/Livewire combinations, including minimum and current compatible dependencies.
+- [x] Verify inspection and CRUD behavior against real MySQL, MariaDB, PostgreSQL, and SQLite services.
+- [x] Separate valid Composer combinations from unsupported combinations; publish the tested compatibility matrix.
+- [x] Validate installation from a distributable package without local path-repository assumptions.
+- [x] Verify generated apps work on PHP 8.3 without depending on newer syntax or the docs app's development toolchain.
+- [x] Verify publication and override behavior for stubs, configuration, and Sirius skills from the release artifact.
+- [x] Check route/config caching, generated PHP syntax, dependency availability, and the default command experience in a clean consuming app.
+- [x] Review failure/recovery behavior and document remaining limitations and upgrade/custom-stub responsibilities.
+- [x] Finish changelog, release checklist, docs, and minimal package README; run `composer test` in every changed project and all required integration/browser/build checks.
+- [x] Record readiness evidence. Publishing a package or deploying the docs is a separate owner-instructed action, not an automatic phase side effect.
 
 Acceptance: release artifacts install cleanly, the documented matrix is backed by executed checks, and no required phase gate remains unresolved.
 
@@ -838,3 +838,10 @@ Planning-only verification belongs in a separate note below; it does not complet
 - The Pages and Dialogs demos share a session-scoped library, guest policy and transactional actions. Both support enum and remote shelf selection, validation, soft deletion, restoration and permanent deletion. A CSRF-protected reset restores only the current session's sample books.
 - Feature tests exercised forged keys, mixed-session bulk selections, reset isolation and invalid input. Chromium completed both CRUD journeys, including mobile layout and theme switching.
 - On Windows, the Builder SQLite gate passed 284 tests with 1,350 assertions and one platform-specific skip. The docs gate passed 34 tests with 99 assertions. All 16 docs browser scenarios passed with 337 assertions. The production asset build passed with a JavaScript chunk-size warning.
+
+### Phase 15 — Compatibility verification and release readiness (December 11, 2026)
+
+- Verified Laravel 12.77.0 and 13.46.0 with Livewire 4.4.12 and Sirius UI 0.1.2 on PHP 8.3.35, 8.4.28 and 8.5.13. Both lowest installable runtime combinations used Livewire 4.4.8 on PHP 8.3 and passed. Exact historical pins were rejected by Composer's security policy. See [compatibility and release checklist](RELEASE.md) for resolution details and Windows-specific tooling notes.
+- The full PHP 8.3 database gate passed separately on SQLite, MySQL, MariaDB and PostgreSQL (284 passed, one native-platform skip and 1,362 assertions each). The additional schema suites passed respectively 1/19, 3/24, 3/24 and 3/27 tests/assertions. PHP 8.5 reported three upstream Pest architecture deprecations.
+- Generated feature tests passed 89/124 and generated browser tests passed 30/102. The offline production fixture and the clean Composer ZIP install both passed. The latter exercised the default wizard, published overrides, skill installation and preservation, generated PHP syntax, production caches and CRUD after removing Builder.
+- Composer validation and the patched local dependency audit passed. The docs gate passed 34/101, all 16 docs browser scenarios passed with 337 assertions and the production build succeeded with optional font optimization and chunk-size warnings. The updated GitHub Actions workflow was parsed locally. A hosted run and publication are maintainer release steps.

@@ -23,6 +23,7 @@ final class GuideController
         'actions'         => ['Operations and policies', 'ACTIONS.md'],
         'stubs'           => ['Customize stubs', 'STUBS.md'],
         'testing'         => ['Generated Pest tests', 'GENERATED_TESTS.md'],
+        'release'         => ['Compatibility and release checklist', 'RELEASE.md'],
         'troubleshooting' => ['Troubleshooting', 'TROUBLESHOOTING.md'],
     ];
 
