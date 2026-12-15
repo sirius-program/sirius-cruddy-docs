@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use App\Http\Controllers\GuideController;
+use App\Documentation;
 use Diglactic\Breadcrumbs\Breadcrumbs;
 use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
 
@@ -10,30 +10,20 @@ Breadcrumbs::for('home', function (BreadcrumbTrail $trail): void {
     $trail->push('Home', route('home'));
 });
 
-Breadcrumbs::for('started', function (BreadcrumbTrail $trail): void {
-    $trail->parent('home');
-    $trail->push('Getting Started');
-});
+foreach (Documentation::GROUPS as $section => $group) {
+    Breadcrumbs::for($section, function (BreadcrumbTrail $trail) use ($group): void {
+        $trail->parent('home');
+        $trail->push($group['label']);
+    });
 
-Breadcrumbs::for('started.introduction', function (BreadcrumbTrail $trail): void {
-    $trail->parent('started');
-    $trail->push('Introduction', route('started.introduction'));
-});
-
-Breadcrumbs::for('started.installation', function (BreadcrumbTrail $trail): void {
-    $trail->parent('started');
-    $trail->push('Installation', route('started.installation'));
-});
-
-Breadcrumbs::for('started.architecture', function (BreadcrumbTrail $trail): void {
-    $trail->parent('started');
-    $trail->push('Architecture', route('started.architecture'));
-});
-
-Breadcrumbs::for('docs.guide', function (BreadcrumbTrail $trail, string $guide): void {
-    $trail->parent('home');
-    $trail->push(GuideController::GUIDES[$guide][0], route('docs.guide', $guide));
-});
+    foreach ($group['pages'] as $slug => $page) {
+        $name = $section . '.' . $slug;
+        Breadcrumbs::for($name, function (BreadcrumbTrail $trail) use ($section, $page, $name): void {
+            $trail->parent($section);
+            $trail->push($page['title'], route($name));
+        });
+    }
+}
 
 foreach (['pages' => 'Pages demo', 'dialogs' => 'Dialogs demo'] as $layout => $label) {
     Breadcrumbs::for('demo.' . $layout . '.index', function (BreadcrumbTrail $trail) use ($layout, $label): void {

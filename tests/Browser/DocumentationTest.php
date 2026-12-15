@@ -134,3 +134,19 @@ it('selects code for manual copying when clipboard access is unavailable', funct
     expect($page->script('window.getSelection().toString()'))->toBe('composer test');
     $page->assertSeeIn('[data-copy-status]', 'Clipboard unavailable')->assertNoJavaScriptErrors();
 })->with([true, false]);
+
+it('switches between package and documentation changes after Livewire navigation', function (): void {
+    $page = visit('/getting-started/introduction')->resize(1440, 900);
+    $page->click('aside a[href$="/getting-started/ai-agent-skill"]')
+        ->assertSee('sirius-builder:skills:install')
+        ->click('aside a[href$="/getting-started/changelog"]')
+        ->assertPathIs('/getting-started/changelog')
+        ->assertVisible('[data-changelog="package"] h3')
+        ->assertNotPresent('[data-changelog="documentation"]:visible')
+        ->click('[role="tab"]:has-text("Documentation")')
+        ->assertVisible('[data-changelog="documentation"] h3')
+        ->assertNotPresent('[data-changelog="package"]:visible')
+        ->click('[role="tab"]:has-text("Builder package")')
+        ->assertVisible('[data-changelog="package"]')
+        ->assertNoJavaScriptErrors();
+});

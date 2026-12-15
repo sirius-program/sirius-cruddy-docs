@@ -1,19 +1,18 @@
 @props(['section'])
 <x-sirius::menu label="Documentation" data-docs-navigation>
-    <x-sirius::menu.category title="Getting Started" class="builder-docs-nav-section">
-        <x-sirius::menu.item icon="heroicon-s-rocket-launch" :link="route('started.introduction')" wire:navigate :active="$section === 'started.introduction'">Introduction</x-sirius::menu.item>
-        <x-sirius::menu.item icon="heroicon-s-clipboard-document-list" :link="route('started.installation')" wire:navigate :active="$section === 'started.installation'">Installation</x-sirius::menu.item>
-        <x-sirius::menu.item icon="heroicon-s-square-3-stack-3d" :link="route('started.architecture')" wire:navigate :active="$section === 'started.architecture'">Architecture</x-sirius::menu.item>
-    </x-sirius::menu.category>
+    @foreach (\App\Documentation::GROUPS as $key => $group)
+        <x-sirius::menu.category :title="$group['label']" class="builder-docs-nav-section">
+            @foreach ($group['pages'] as $slug => $page)
+                @php($name = $key.'.'.$slug)
+                <x-sirius::menu.item :icon="$page['icon']" :link="route($name)" wire:navigate :active="$section === $name">
+                    {{ $page['title'] }}
+                </x-sirius::menu.item>
+            @endforeach
+        </x-sirius::menu.category>
+    @endforeach
     <x-sirius::menu.category title="Live demos" class="builder-docs-nav-section">
-        @foreach (['pages' => 'Pages demo', 'dialogs' => 'Dialogs demo'] as $mode => $label)
-            <x-sirius::menu.item :link="route('demo.'.$mode.'.index')" wire:navigate :active="$section === 'demo.'.$mode">{{ $label }}</x-sirius::menu.item>
-        @endforeach
-    </x-sirius::menu.category>
-    <x-sirius::menu.category title="User guides" class="builder-docs-nav-section">
-        @foreach (\App\Http\Controllers\GuideController::GUIDES as $slug => [$label])
-            <x-sirius::menu.item :link="route('docs.guide', $slug)" wire:navigate :active="$section === 'guide.'.$slug">{{ $label }}</x-sirius::menu.item>
-        @endforeach
+        <x-sirius::menu.item icon="heroicon-s-document-duplicate" :link="route('demo.pages.index')" wire:navigate :active="$section === 'demo.pages'">Pages demo</x-sirius::menu.item>
+        <x-sirius::menu.item icon="heroicon-s-window" :link="route('demo.dialogs.index')" wire:navigate :active="$section === 'demo.dialogs'">Dialogs demo</x-sirius::menu.item>
     </x-sirius::menu.category>
     <x-sirius::menu.category title="Resources" class="builder-docs-nav-section">
         <x-sirius::menu.item icon="heroicon-o-code-bracket" link="https://github.com/sirius-program/sirius-laravel-builder" target="_blank">Source repository</x-sirius::menu.item>

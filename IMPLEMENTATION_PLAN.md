@@ -3,7 +3,7 @@
 ## Development-only generator and production acceptance
 
 - Install Builder with `composer require --dev sirius/laravel-builder`. Require Sirius UI in production, HTML Purifier for rich text, and Diglactic for active breadcrumb routes. Check production dependencies before writing and show the relevant Composer commands.
-- Generate one application-owned display trait with all display formatters and pass each resource’s fields explicitly. Generate only the write-side validation/conversion methods needed by reviewed fields. Generated PHP, Blade, and routes must run without Builder classes, configuration, or translation namespaces.
+- Generate one application-owned display trait with all display formatters and pass each resource's fields explicitly. Generate only the write-side validation/conversion methods needed by reviewed fields. Generated PHP, Blade, and routes must run without Builder classes, configuration, or translation namespaces.
 - Add `lang/en/sirius-crud.php` on first generation. Share it across resources and preserve application edits.
 - Verify fresh generation followed by `composer install --no-dev` and a fresh PHP process. Cover listing, details, translations, validation, rich-text sanitization, and mutations. Apply this boundary to all remaining phases. Existing generated resources are outside the release scope.
 
@@ -155,7 +155,7 @@ Cancellation and validation failures leave application files unchanged. No datab
 
 ### Column inclusion, labels, and type precedence
 
-Ask whether to include each supported column. When Eloquent’s `isFillable()` returns false, append `(Not mass assignable)` to the inclusion question, including during edits. List selected guarded columns under Warnings & conflicts in the review. The consuming application owns mass-assignment configuration and runtime enforcement. Default to true except for `id`, names ending in `_at`, or database timestamp types, which default to false. Skipped columns receive no further field questions. Database-generated columns cannot become writable even when included for display.
+Ask whether to include each supported column. When Eloquent's `isFillable()` returns false, append `(Not mass assignable)` to the inclusion question, including during edits. List selected guarded columns under Warnings & conflicts in the review. The consuming application owns mass-assignment configuration and runtime enforcement. Default to true except for `id`, names ending in `_at`, or database timestamp types, which default to false. Skipped columns receive no further field questions. Database-generated columns cannot become writable even when included for display.
 
 For each included field, ask for its label, defaulting to the title case of the column name. Apply `_id` matching before generic integer/string mappings, while preserving genuine enum/date and database-generated metadata. Normalize driver type aliases before matching.
 
@@ -436,7 +436,7 @@ Acceptance: Index and Read work in both layouts with no selected mutations and d
 
 - [x] Use Sirius Cards, Buttons and Links on Create/Edit pages and Sirius Dialog for modal forms. Preserve inline Livewire validation, present operation failures with Alert and deliver a success Toast after commit, including after navigation. Browser-test both layouts.
 
-- [x] Call the generated Livewire validation hooks before submitting each form and display field-level messages in both layouts. Default built-in rule messages to Laravel’s active validation translations and keep resource-specific overrides optional.
+- [x] Call the generated Livewire validation hooks before submitting each form and display field-level messages in both layouts. Default built-in rule messages to Laravel's active validation translations and keep resource-specific overrides optional.
 
 - [x] Generate separate Create/Edit components and views in page mode for selected operations.
 - [x] Generate Create/Edit dialogs hosted by Index in dialog mode, reusing agreed form definitions and actions.
@@ -823,9 +823,9 @@ Planning-only verification belongs in a separate note below; it does not complet
 
 ### Phase 11 — Generated table filters and bulk actions (December 10, 2026)
 
-- Both layouts use the application’s DefaultTableColumns and DefaultTableFilters traits. The YesNo and Operation enums provide translated choices, visuals and bulk feedback. Shared stubs are publishable. Regeneration tests preserve local changes and verify review notices.
+- Both layouts use the application's DefaultTableColumns and DefaultTableFilters traits. The YesNo and Operation enums provide translated choices, visuals and bulk feedback. Shared stubs are publishable. Regeneration tests preserve local changes and verify review notices.
 - The Sirius dropdown uses menu items. Livewire teleports confirmation alerts outside the closing dropdown. Is Trashed? appears immediately above Reset filters. Browser tests checked mixed and cross-page selection, search and filter resets, cancellation, failed writes, restored colors and one rendered table response after success.
-- BulkAction passes all selected keys to the selected action. A two-model Delete test measured one SELECT for the locked rows. The same transaction runs each model’s policy and Eloquent mutation. Tests covered invalid keys, a changed deletion state, missing rows, global scopes and a later model veto.
+- BulkAction passes all selected keys to the selected action. A two-model Delete test measured one SELECT for the locked rows. The same transaction runs each model's policy and Eloquent mutation. Tests covered invalid keys, a changed deletion state, missing rows, global scopes and a later model veto.
 - PHP 8.3 package gates passed on SQLite, MySQL, MariaDB and PostgreSQL with 265 passing tests, 1,166 assertions and one skipped test per run. Schema checks passed on all four engines. The production fixture exercised bulk permanent deletion after removing Builder. The docs gate passed 29 tests with 36 assertions. The asset build and all 14 browser scenarios passed with 297 assertions.
 - See [table filters and bulk actions](LISTING.md#filters-and-bulk-actions) and [shared stubs](STUBS.md).
 

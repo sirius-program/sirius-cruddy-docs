@@ -7,7 +7,7 @@
                 <x-sirius::button as="a" :href="route('started.installation')" wire:navigate variant="primary" size="lg">Get started <span aria-hidden="true">→</span></x-sirius::button>
                 <x-sirius::button as="a" :href="route('started.architecture')" wire:navigate variant="outline" size="lg">Explore the architecture</x-sirius::button>
             </div>
-            <p class="availability-note">Generate Livewire scaffolds with validation, policies, soft deletes and Pest tests. <a href="{{ route('docs.guide', 'quick-start') }}" wire:navigate>Follow the quick start →</a></p>
+            <p class="availability-note">Generate Livewire scaffolds with validation, policies, soft deletes and Pest tests. <a href="{{ route('preparation.quick-start') }}" wire:navigate>Follow the quick start →</a></p>
             <div class="stack-strip"><span>PHP 8.3+</span><i></i><span>Laravel 12 / 13</span><i></i><span>Livewire 4</span></div>
         </div>
         <div class="hero-visual">

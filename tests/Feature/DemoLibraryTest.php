@@ -6,7 +6,6 @@ use App\Actions\DemoBook\BulkAction;
 use App\Actions\DemoBook\CreateAction;
 use App\Actions\DemoBook\UpdateAction;
 use App\Demo\Library;
-use App\Http\Controllers\GuideController;
 use App\Models\DemoBook;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\Gate;
@@ -16,14 +15,6 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 
 beforeEach(function (): void {
     $this->withCookie(config('session.cookie'), Str::random(40));
-});
-
-it('serves every public guide and only registered guide paths', function (): void {
-    foreach (GuideController::GUIDES as $slug => [$title]) {
-        $this->get(route('docs.guide', $slug))->assertOk()->assertSee($title);
-    }
-    $this->get('/docs/guides/private')->assertNotFound();
-    $this->get('/docs/guides/quick-start')->assertSee('data-copy-code', false)->assertSee(route('docs.guide', 'testing'));
 });
 
 it('opens both demo layouts and seeds a session only once', function (): void {
