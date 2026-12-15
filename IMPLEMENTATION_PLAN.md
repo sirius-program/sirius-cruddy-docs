@@ -547,6 +547,16 @@ Acceptance: a developer can install the package, generate either layout, customi
 
 Acceptance: release artifacts install cleanly, the documented matrix is backed by executed checks, and no required phase gate remains unresolved.
 
+### Phase 16 — AI agent skills and automated CRUD generation
+
+- [x] Ship the Sirius Laravel Builder development skill and eight offline references for Codex, Claude Code and Laravel Boost.
+- [x] Support project-local installation, dry runs, hash-based upgrades, ownership checks and backups of confirmed replacements.
+- [x] Inspect the selected model without retrieving application rows. Reuse the import fingerprint, field inference and package defaults.
+- [x] Require agents to prepare missing models and tables, author their own v1 JSON, preview and apply through `make:crud --import --no-interaction`, then remove only their temporary file after success unless asked to keep it.
+- [x] Cover customizations outside the generated files, safe handling of existing resources, permissions, testing and troubleshooting.
+- [x] Test the inspection-to-import flow and installer. Add an English guide and cross-links.
+- [x] Verify the distributable ZIP, production boot without Builder and both project gates.
+
 ## 6. Testing strategy
 
 | Layer | Main responsibility | Required examples |
@@ -859,3 +869,10 @@ Planning-only verification belongs in a separate note below; it does not complet
 - PHP rejected an isolated concrete table missing bulkView(). Generated forms inherited empty confirmation and create-default arrays or supplied a password mapping as needed. The architecture check rejects implicit host constants. Editor diagnostics were not tested directly.
 - Builder passed 285 tests with 1,559 assertions on PHP 8.3. The native prompt test skipped on Windows. Generated feature and browser suites passed 89/124 and 30/102. Deployment and release fixtures verified production CRUD without Builder.
 - Documentation assets built with optional font optimization and chunk-size warnings.
+
+### Phase 16 — AI agent skills and automated CRUD generation (2026-12-15)
+
+- Validated the skill with the skill-creator validator. Verified discovery through the installed Laravel Boost SkillComposer in the docs app without changing agent settings. A separate agent simulated a Product request from the offline references. This did not exercise automatic routing in a live editor.
+- Exercised standalone Codex and Claude Code installation, preview, upgrades, customization protection, backups and conflict detection. The ZIP fixture installed both bundles and used inspection to assemble a temporary JSON file, preview, import, verify and clean up. Production cache and CRUD passed after removing Builder. The local deployment fixture also passed.
+- On Windows with PHP 8.3 and SQLite, Builder passed 290 tests with 1,633 assertions. One native prompt test skipped for the Windows fallback. Generated feature tests passed 89/124 and browser tests passed 30/102.
+- On PHP 8.5 the docs gate passed 31/100 and the browser suite passed 15/373. The docs build succeeded with optional font optimization and chunk-size warnings. External database combinations were not rerun for this phase.

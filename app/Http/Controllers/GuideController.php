@@ -13,6 +13,7 @@ final class GuideController
     public const array GUIDES = [
         'quick-start'     => ['Quick start', 'QUICK_START.md'],
         'installation'    => ['Setup and compatibility', 'SETUP.md'],
+        'ai-skills'       => ['AI agent skill', 'AI_SKILLS.md'],
         'architecture'    => ['Architecture', 'ARCHITECTURE.md'],
         'models'          => ['Model discovery', 'DISCOVERY.md'],
         'databases'       => ['Database inspection', 'DATABASE_INSPECTION.md'],

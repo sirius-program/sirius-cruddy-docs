@@ -19,7 +19,9 @@ Read the sections in order: **Resource**, **Access**, **Fields & validation**, *
 
 ## Saved configurations and CI
 
-Run the wizard once with a project-relative JSON path. Choose **Generate** to save the reviewed configuration alongside the generated files. **Cancel** and `--dry-run` leave both untouched.
+For agent-authored JSON without an initial wizard run, see [AI agent skill](AI_SKILLS.md#inspect-a-model).
+
+To export interactive choices, run the wizard once with a project-relative JSON path. Choose **Generate** to save the reviewed configuration alongside the generated files. **Cancel** and `--dry-run` leave both untouched.
 
 ~~~shell
 php artisan make:crud --model=User --export=crud/user.json
