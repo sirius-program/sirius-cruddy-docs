@@ -71,10 +71,12 @@ it('searches the generated index and opens the selected record', function (Layou
             app()->useLangPath($originalLang);
         }
 
-        foreach (['Traits/ResolvesActionModels', 'Traits/DisplaysFields', 'Traits/DefaultTableColumns', 'Traits/DefaultTableFilters', 'Enums/YesNo', 'Enums/Operation'] as $path) {
-            $class = 'App\\' . str_replace('/', '\\', $path);
-            if (!trait_exists($class) && !enum_exists($class)) {
-                require $temporary . '/app/' . $path . '.php';
+        foreach (['Traits', 'Enums'] as $directory) {
+            foreach ($files->files($temporary . '/app/' . $directory) as $file) {
+                $class = 'App\\' . $directory . '\\' . $file->getBasename('.php');
+                if (!trait_exists($class) && !enum_exists($class)) {
+                    require $file->getPathname();
+                }
             }
         }
 
@@ -215,8 +217,10 @@ it('searches the generated index and opens the selected record', function (Layou
             $page->click('dialog[open] button[type=submit]')->assertVisible('dialog[open] button[aria-busy=true]:disabled .sir-spinner');
             $page->script('window.releaseDialogRequest()');
             $page->assertSee('Browser dialogs deleted.')->assertDontSee('Oak desk');
-            $page->fill('.sir-table-search input', 'Amber')->click('[aria-label="Delete"]')->click('dialog[open] button[type=submit]')
-                ->assertSeeIn('dialog[open]', 'Operation failed')->assertSee('Amber desk');
+            $page->fill('.sir-table-search input', 'Amber')->click('[data-table-row="1"] input[type=checkbox]')
+                ->assertPresent('[data-sir-table][data-selection-count="1"]')->click('[aria-label="Delete"]')->click('dialog[open] button[type=submit]')
+                ->assertSeeIn('dialog[open]', 'Operation failed')->assertSee('Amber desk')
+                ->assertPresent('[data-table-row="1"] input:checked');
         }
 
         // Start at the index with a clean selection and exercise the generated bulk controls.
@@ -280,6 +284,17 @@ it('searches the generated index and opens the selected record', function (Layou
             ->click('[data-table-bulk] [data-sir-dialog-open$="-confirm-delete"]')->click('dialog[open] button[wire\\:click]')
             ->assertSeeIn('dialog[open]', 'The selection could not be changed.')
             ->click('dialog[open] [data-sir-dialog-close]')->assertPresent('[data-table-row="1"] input:checked');
+
+        // The All filter keeps the affected row visible through both state transitions.
+        foreach (['Delete', 'Restore', 'Delete', 'Permanently delete'] as $label) {
+            $page->click($selectRow)->assertPresent('[data-sir-table][data-selection-count="2"]')
+                ->click('[data-table-row="3"] [aria-label="' . $label . '"]')
+                ->click('dialog[open] button[type=submit]')
+                ->assertPresent('[data-sir-table][data-selection-count="1"]')
+                ->assertPresent('[data-table-row="1"] input:checked')
+                ->assertMissing($selectRow . ':checked');
+        }
+        $page->assertMissing('[data-table-row="3"]');
 
         foreach (range(1, 12) as $number) {
             BrowserListing::create(['title' => 'Another desk ' . $number]);

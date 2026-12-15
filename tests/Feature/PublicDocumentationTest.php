@@ -7,15 +7,15 @@ test('documentation pages are public and render Sirius UI', function (string $pa
         ->assertOk()
         ->assertSee($lead);
 })->with([
-    ['/', 'Your models.'],
     ['/getting-started/introduction', 'Get to know the core concepts behind Sirius Builder.'],
     ['/getting-started/installation', 'A ready foundation for you to build you own Laravel app.'],
     ['/getting-started/architecture', 'Clear responsibilities in every layer.'],
 ]);
 
 test('the homepage links to the quick start and both working demos', function (): void {
-    $this->get('/')
+    $this->get(route('home'))
         ->assertOk()
+        ->assertSee('Your models.')
         ->assertSee('make:crud --check')
         ->assertSee('Generate Livewire scaffolds')
         ->assertSee(route('docs.guide', 'quick-start'))->assertSee(route('demo.pages.index'))->assertSee(route('demo.dialogs.index'));

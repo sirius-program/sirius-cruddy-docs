@@ -10,12 +10,13 @@ beforeEach(function (): void {
 
 it('navigates public documentation without authentication', function (): void {
     $page = visit('/')->resize(1440, 1000);
-    $page->assertSee('Your models.')->assertSee('Generate Livewire scaffolds')
+    $page->assertSee('Follow the quick start')
         ->assertNotPresent('a[href$="/login"]')->assertNotPresent('a[href$="/register"]')
         ->assertNoJavaScriptErrors()
         ->screenshot(filename: 'phase-1-home-light');
 
     $page->click('a[href$="/getting-started/installation"]')->assertPathIs('/getting-started/installation')->assertSee('make:crud --dry-run')
+        ->assertSee('opens the interactive resource wizard')
         ->click('aside a[href$="/getting-started/architecture"]')->assertPathIs('/getting-started/architecture')->assertSee('Executable boundaries')
         ->assertNoJavaScriptErrors();
 });

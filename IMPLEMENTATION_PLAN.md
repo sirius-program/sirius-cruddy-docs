@@ -454,7 +454,9 @@ Acceptance: both layouts support all selected operations without stale state, du
 
 #### Shared defaults and query budget
 
-- [x] Generate application-owned DefaultTableColumns and DefaultTableFilters traits and YesNo and Operation enums once. Publish all four stubs, warn about existing files during review and preserve local customizations across regeneration. Allow per-resource overrides.
+- [x] Generate application-owned DefaultShowAction, selected DefaultCreateAction and DefaultUpdateAction with DefaultForm, and selected DefaultDeleteAction, DefaultRestoreAction and DefaultForceDeleteAction with HandlesRowActions. Keep page dialog helpers private, isolate locked edit and detail keys, preserve existing traits, and document per-component overrides.
+- [x] Declare required trait configuration through abstract methods. Supply optional defaults in the traits and emit only non-default overrides. Keep public ResourceTable::FIELDS for external consumers, route trait reads through fields(), and check for undeclared constant access in architecture tests.
+- [x] Generate application-owned DefaultTableColumns, DefaultTableFilters and optional DefaultBulkActions traits and YesNo and Operation enums once. Use rowActsView() and bulkActsView() for action views and place FIELDS and $loading directly after trait imports, variant() for enum styling and YesNo::badge() for boolean cells. Publish these stubs, warn about existing files during review and preserve local customizations across regeneration. Allow per-resource overrides.
 - [x] Centralize translated labels, badge variants, boolean options, operation icons, button variants and confirmation and success messages. Use Sirius dropdown items for bulk operations and put Is Trashed? immediately before Reset filters.
 - [x] Lock and load selected models once per batch. Reuse the individual mutation path with each loaded model, preserving authorization, model vetoes and rollback. Test SELECT counts independently of per-model writes.
 
@@ -845,3 +847,15 @@ Planning-only verification belongs in a separate note below; it does not complet
 - The full PHP 8.3 database gate passed separately on SQLite, MySQL, MariaDB and PostgreSQL (284 passed, one native-platform skip and 1,362 assertions each). The additional schema suites passed respectively 1/19, 3/24, 3/24 and 3/27 tests/assertions. PHP 8.5 reported three upstream Pest architecture deprecations.
 - Generated feature tests passed 89/124 and generated browser tests passed 30/102. The offline production fixture and the clean Composer ZIP install both passed. The latter exercised the default wizard, published overrides, skill installation and preservation, generated PHP syntax, production caches and CRUD after removing Builder.
 - Composer validation and the patched local dependency audit passed. The docs gate passed 34/101, all 16 docs browser scenarios passed with 337 assertions and the production build succeeded with optional font optimization and chunk-size warnings. The updated GitHub Actions workflow was parsed locally. A hosted run and publication are maintainer release steps.
+
+### Shared Livewire actions follow-up (2026-12-14)
+
+- Generated operation traits are application-owned and selectable. Verified dialog and page method visibility, independent keys for a resource named Detail, reuse warnings and a resource-specific computed details override with a protected alias.
+- On Windows, the PHP 8.3 Builder gate passed 284 tests with 1,514 assertions. One native prompt test skipped because Windows uses the fallback. Generated feature and browser suites passed 89/124 and 30/102. Production deployment and ZIP release fixtures passed after removal of Builder.
+- The docs asset build completed with optional font optimization and chunk-size warnings. The PHP 8.5 docs gate passed 34/101 and the docs browser suite passed 16/337.
+
+### Trait configuration contracts (2026-12-15)
+
+- PHP rejected an isolated concrete table missing bulkView(). Generated forms inherited empty confirmation and create-default arrays or supplied a password mapping as needed. The architecture check rejects implicit host constants. Editor diagnostics were not tested directly.
+- Builder passed 285 tests with 1,559 assertions on PHP 8.3. The native prompt test skipped on Windows. Generated feature and browser suites passed 89/124 and 30/102. Deployment and release fixtures verified production CRUD without Builder.
+- Documentation assets built with optional font optimization and chunk-size warnings.

@@ -79,6 +79,8 @@ For a SoftDeletes model, **Is Trashed?** appears just above Reset filters and st
 
 Select rows individually, or use the header checkbox for the current page. Changing pages and sorting preserve selection. Searching or changing filters clears it. The Sirius dropdown lists the generated operations permitted for every selected row. Select only active rows for Delete or only deleted rows for Restore and Permanent Delete. The confirmation shows the selected count. Cancel preserves selection.
 
+Using Delete, Restore or Permanent Delete on a single row removes only that row from the selection after success. Other selected rows stay checked, including those on other pages. If the action fails, the selection stays unchanged. For an existing resource, merge the updated `handles-row-actions.stub` into `app/Traits/HandlesRowActions.php`. Regeneration preserves existing traits.
+
 The generated BulkAction sends all selected keys to one operation. Its action locks the scoped models in primary-key order with one SELECT on the model connection. Each loaded model passes through its own authorization and Eloquent events inside the same transaction. Each model still has its own write. A missing row, changed deletion state, denied policy or failed save rolls back the batch. The failure alert preserves the selection for review. Success clears the selection and shows one count toast.
 
 Regenerate the resource and review published table stubs to apply these features to existing resources. Filter labels, selection notices and count messages support Laravel application translations.
@@ -87,8 +89,14 @@ Regenerate the resource and review published table stubs to apply these features
 
 The generator creates `App\Traits\DefaultTableColumns` and `App\Traits\DefaultTableFilters` once per application. They use the model, field metadata and view names on each ResourceTable. Override `columns()` or `filters()` on a resource to customize just that table.
 
-Use `App\Enums\YesNo::options()` for translated Yes and No choices. Both `App\Enums\YesNo` and `App\Enums\Operation` provide `translatableLabel()` and `buttonVariant()`. Sirius Blade components use the variant for boolean badges and bulk confirmation buttons. The operation enum also supplies icons and count messages.
+Use `App\Enums\YesNo::options()` for translated Yes and No choices. Both `App\Enums\YesNo` and `App\Enums\Operation` provide `translatableLabel()` and `variant()`. Sirius Blade components use the variant for boolean badges and bulk confirmation buttons. The operation enum also supplies icons and count messages.
 
-When upgrading an existing application, merge the current enum stubs into your shared enums and update any published boolean badge template to call `buttonVariant()` before regenerating.
+For tables with Delete, Restore or Permanent Delete, Builder generates `App\Traits\DefaultBulkActions` once. The trait passes the required `bulkActsView()` setting to the Sirius UI `bulkActionsView()` hook and owns the computed operations, locked message and submission handler. Each table specifies its own action class, allowed operations, policy enforcement and soft-delete support.
+
+`YesNo::Yes->badge()` returns an HTML-safe Sirius badge with a translated label. Null values leave the cell empty. When upgrading, merge the current table, bulk and enum stubs into published overrides and update existing shared traits and enums. Replace old variant calls with `variant()` and regenerate affected tables and menus. Remove obsolete boolean badge views after checking for remaining references.
 
 Review existing shared files before upgrading. Regeneration preserves your changes. Publish the current stubs and merge any required methods into your application. The generated code runs with Sirius UI installed as a production dependency and Builder installed only for development.
+
+The table imports one trait for each enabled row operation. Each public method passes its operation and key to the protected shared executor in `HandlesRowActions`. The table maps only enabled operations to action classes through `rowActsClass()`. Bulk submissions use the resource's bulk action separately. See [shared Livewire actions](ACTIONS.md#shared-livewire-actions) for per-resource overrides.
+
+Generated tables declare `FIELDS` and `$loading` immediately after the trait imports, before any methods. The table keeps `ResourceTable::FIELDS` public for reuse by detail pages. Column and filter traits read that metadata through `fields()` and resolve the model through `modelClass()`. Override `rowActsView()` for row controls or `actionsWidth()` to change the default 160px width. Bulk tables must supply `bulkActsView()`, `bulkActClass()`, `allowedBulkOperations()` and `enforcesPolicy()`. The separate `bulkActsView()` requirement prevents the parent table's nullable hook from silently hiding a missing menu.

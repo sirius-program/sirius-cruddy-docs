@@ -123,6 +123,7 @@ abstract class BookTable extends Table
             return;
         }
 
+        $this->removeSelection([$key]);
         $this->dispatch('dialog:hide', id: static::SCOPE . '-delete-confirm-' . bin2hex((string) $key));
         $this->dispatch('toast:show', id: static::SCOPE . '-delete');
     }
@@ -138,6 +139,7 @@ abstract class BookTable extends Table
             return;
         }
 
+        $this->removeSelection([$key]);
         $this->dispatch('dialog:hide', id: static::SCOPE . '-restore-confirm-' . bin2hex((string) $key));
         $this->dispatch('toast:show', id: static::SCOPE . '-restore');
     }
@@ -153,6 +155,7 @@ abstract class BookTable extends Table
             return;
         }
 
+        $this->removeSelection([$key]);
         $this->dispatch('dialog:hide', id: static::SCOPE . '-forceDelete-confirm-' . bin2hex((string) $key));
         $this->dispatch('toast:show', id: static::SCOPE . '-forceDelete');
     }

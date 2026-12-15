@@ -28,7 +28,11 @@ it('runs the complete anonymous book workflow', function (string $mode): void {
         ->click('[data-table-row]:has-text("Browser journal") [aria-label="Edit"]')->assertValue('#' . $scope . '-title', 'Browser journal')
         ->fill('#' . $scope . '-title', 'Updated journal')->click('Submit')->assertVisible('#' . $scope . '-update-panel')
         ->assertVisible('[data-table-row]:has-text("Updated journal")')
-        ->click('[data-table-row]:has-text("Updated journal") [aria-label="Delete"]')->click('dialog[open] button[type=submit]')->assertMissing('[data-table-row]:has-text("Updated journal")');
+        ->click('[data-table-row]:has-text("Updated journal") input[type=checkbox]')
+        ->assertPresent('[data-sir-table][data-selection-count="1"]')
+        ->click('[data-table-row]:has-text("Updated journal") [aria-label="Delete"]')->click('dialog[open] button[type=submit]')
+        ->assertMissing('[data-table-row]:has-text("Updated journal")')
+        ->assertPresent('[data-sir-table][data-selection-count="0"]');
     $trash = static function (string $value) use ($page): void {
         $page->script("Livewire.find(document.querySelector('[data-sir-table]').getAttribute('wire:id')).\$set('filters.trash', " . json_encode($value) . ')');
     };

@@ -57,3 +57,85 @@ Existing application translation files are preserved on regeneration. When upgra
 Selecting Delete, Restore or Permanent Delete generates `App\Traits\ResolvesActionModels` once. The generated actions call `resolveModels()` within their own transaction, passing an active or trashed query. The trait locks the matching rows in primary-key order for a batch and rejects empty, duplicate, invalid or incomplete selections. A single missing key still uses Eloquent's `findOrFail()` behavior. Each action keeps its own authorization, model events, mutation and exception handling.
 
 Regeneration preserves an existing trait and reports it during review. Publish the `sirius-builder-stubs` tag to customize `resolves-action-models.stub` for future applications.
+
+## Shared Livewire actions
+
+Builder creates each required trait once in `app/Traits`. A read-only resource uses only the show trait from the list below. Livewire methods delegate writes to resource-specific `App\Actions` classes, which retain authorization, validation, transactions and Eloquent events.
+
+| Trait | Responsibility |
+| --- | --- |
+| `DefaultShowAction` | Locked `$detailKey`, `showDetail()`, `closeDetail()` and computed `details()` |
+| `DefaultCreateAction` | `openCreate()` and `saveCreate()` |
+| `DefaultUpdateAction` | Locked `$resourceKey`, `openUpdate()` and `saveUpdate()` |
+| `DefaultForm` | `$form`, `updatedForm()`, `validateForm()`, `closeForm()` and protected `submitForm()` |
+| `DefaultDeleteAction` | `delete()` |
+| `DefaultRestoreAction` | `restore()` |
+| `DefaultForceDeleteAction` | `forceDelete()` |
+| `HandlesRowActions` | Protected `executeRowAction()` runs one row operation and reports its outcome |
+| `DefaultBulkActions` | `bulkOperations()`, locked `$bulkMessage` and `submitBulk()` |
+
+Dialogs expose the selected open and close methods on Index. Only dialog forms track `$formMode` and `$formCycle`. The edit key stays separate from the detail key even for a resource named `Detail`. Pages initialize from `mount()` and make dialog-only methods private. Each component keeps its own model and action settings, rules, messages, validation attributes and edit prefill.
+
+## Required and optional settings
+
+Shared traits declare required settings as abstract methods. The consuming component supplies each implementation once, even when several traits require it. PHP checks the signatures when it loads the concrete class. An editor can inspect the contract without guessing which resource supplies a constant.
+
+For example, the show trait requires `modelClass()`, `fields()` and `enforcesPolicy()`. A component with both form operations also implements `resourceName()`, `createActionClass()`, `updateActionClass()`, `rules()` and `fillForm()`. Policy enforcement is always explicit. Keep these configuration methods protected so they stay outside the public Livewire action API.
+
+Optional settings have concrete defaults. Builder only adds overrides when needed.
+
+| Method | Default | Override when |
+| --- | --- | --- |
+| `confirmations()` | `[]` | A confirmation input must validate its original field |
+| `createDefaults()` | `[]` | Required boolean controls need an initial value |
+| `usesDialogs()` | `false` | Forms open in dialogs |
+| `indexRoute()` | `resourceName() . '.index'` | A page redirects to a different route name |
+| `usesSoftDeletes()` | `false` | The resource supports soft deletes |
+| `actionsWidth()` | `'160px'` | You want a different width for row controls |
+
+For example, to validate the password again after the confirmation changes, the component supplies this mapping. A form without confirmation inputs inherits the empty array.
+
+```php
+protected function confirmations(): array
+{
+    return ['password_confirmation' => 'password'];
+}
+```
+
+## Override one method
+
+A method declared on the component takes precedence over the same method in a trait. Keep the trait to retain its other methods and properties. For example, to reverse the displayed fields for one resource, replace the `DefaultShowAction` import in `ShowPage` (Pages) with this adaptation. For `IndexPage` (Dialogs), omit the two `as private` lines so the dialog controls remain callable.
+
+```php
+use \App\Traits\DefaultShowAction {
+    showDetail as private;
+    closeDetail as private;
+    details as protected defaultDetails;
+}
+
+#[\Livewire\Attributes\Computed]
+public function details(): array
+{
+    return array_reverse($this->defaultDetails());
+}
+```
+
+The protected alias reuses the scoped lookup, policy check and field visibility rules. For a complete replacement, keep the original trait import and declare only the new `details()` method. Keep the computed attribute, authorize access before returning data and return a list of label/value pairs. This example limits a protected resource to its first visible field.
+
+```php
+#[\Livewire\Attributes\Computed]
+public function details(): array
+{
+    $query = $this->modelClass()::query();
+    if ($this->usesSoftDeletes()) {
+        $query->withTrashed();
+    }
+
+    $row = $query->findOrFail($this->detailKey);
+    \Illuminate\Support\Facades\Gate::authorize('view', $row);
+
+    return array_slice(self::displayDetails($row, $this->fields()), 0, 1);
+}
+```
+
+Review reports existing shared files and leaves them unchanged. To change all resources, edit the application trait. To customize future generation, publish the `sirius-builder-stubs` tag. Back up component overrides before regenerating resource-specific files.

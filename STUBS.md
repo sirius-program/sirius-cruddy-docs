@@ -30,14 +30,19 @@ Use the exact placeholders below, including the surrounding **%{** and **}%**. E
 | policy.stub | namespace and class identify the missing policy. methods contains the reviewed abilities with deny-by-default implementations. |
 | livewire.stub | namespace and class identify the component. members contains its PHP members. view is the quoted PHP expression for the view name. |
 | default-table-columns.stub and default-table-filters.stub | Shared table traits in App\Traits. No placeholders. |
-| yes-no.stub and operation.stub | Application enums in App\Enums. No placeholders. |
+| yes-no.stub and operation.stub | The YesNo enum uses namespace for its Sirius badge. Operation has no placeholders. |
 | bulk-actions.stub | Sirius dropdown items and teleported confirmation alerts. namespace selects the Blade component prefix. |
 | bulk-write.stub | actions maps selected operation names to action classes. |
-| table-bulk.stub | model, scope, bulk_view, bulk_action, eligibility, permission and operations configure selection and submission. |
+| table-bulk.stub | resource and row_actions configure row execution. bulk_view, bulk_action, operations and enforce_policy supply return expressions. soft_deletes inserts the complete optional usesSoftDeletes() override or an empty string. |
 | displays-fields.stub | Complete PHP source for the shared App\Traits\DisplaysFields trait, including all display formatters. No placeholders. |
 | number, json, floating, temporal, check, password, verify-password and clean stubs | Method fragments with no placeholders. The generator includes the fragments needed by the selected fields. |
-| boolean-badge.stub | namespace selects the configured Sirius Badge component for translated boolean values. |
-| table.stub | namespace and model identify the generated table and its Eloquent model. fields defines display columns, guard authorizes listing, query returns the scoped builder, members adds optional filters and action methods, actions_view identifies the row controls, and boolean_view renders boolean cells. |
+| default-show-action.stub | Shared detail state, dialog methods and computed details. No placeholders. |
+| default-form.stub | Shared form validation, submission and feedback. No placeholders. |
+| default-create-action.stub, default-update-action.stub | Open and save the selected forms. No placeholders. |
+| default-delete-action.stub, default-restore-action.stub, default-force-delete-action.stub | One public row method per enabled operation. No placeholders. |
+| handles-row-actions.stub | Shared protected row executor. No placeholders. |
+| default-bulk-actions.stub | Shared selection, submission and feedback in App\Traits\DefaultBulkActions. No placeholders. |
+| table.stub | namespace and model identify the generated table and its Eloquent model. fields defines display columns, guard authorizes listing, query returns the scoped builder, members adds mount and optional bulk methods, actions_view identifies the row controls, and bulk inserts the optional trait imports. |
 | view.stub | content is rendered Blade markup inside the root element. |
 | pest.stub | namespace and model identify the suite and Eloquent class. access configures the test actor and validation assertions. input and prepare build fixture data. tests contains the operation-specific Pest examples. Compare older published versions before regenerating. |
 | breadcrumb.stub | name is the quoted route name, parameters extend the callback after the trail argument (including a leading comma when present), and body defines the trail. This is a PHP fragment. |
@@ -66,3 +71,13 @@ php artisan vendor:publish --tag=sirius-builder-display-stub --force
 ~~~
 
 Compare `stubs/sirius-builder/displays-fields.stub` with your application trait, copy the entire stub into `app/Traits/DisplaysFields.php`, then reapply your local changes. The publish destination follows `sirius-builder.paths.stubs`. The command replaces the published display stub; it leaves the application trait and other published stubs intact.
+
+## Upgrade existing templates
+
+Compare published overrides with the package stubs before regenerating. Move customizations from `default-table-bulk-actions.stub` to `default-bulk-actions.stub` and update `table-bulk.stub` with the new row settings. Existing generated tables can keep using `DefaultTableBulkActions` until you migrate them to `DefaultBulkActions`. Check references before removing the old trait. Builder does not rename application files or rewrite shared traits.
+
+When upgrading from constant-based templates, update the shared traits and their consuming components together. Compare `table.stub`, `table-bulk.stub` and your published action, form and table traits with the package versions. Regenerate affected resources in a working branch and reapply local overrides. Existing traits are preserved even when you regenerate a component. Mixing old traits with new components can leave missing methods or constants.
+
+Replace settings such as `MODEL`, `BULK_ACTIONS_VIEW` and `CONFIRMATIONS` with `modelClass()`, `bulkActsView()` and `confirmations()`. Move custom `ACTIONS_WIDTH` values into `actionsWidth()`. Keep `ResourceTable::FIELDS` for shared field metadata. See [required and optional settings](ACTIONS.md#required-and-optional-settings).
+
+Keep the trait imports above `FIELDS` and `$loading` in `table.stub`. Put bulk methods in `table-bulk.stub` without trait imports. Update both templates together when upgrading published overrides.
