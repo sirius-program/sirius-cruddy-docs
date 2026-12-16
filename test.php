@@ -94,7 +94,7 @@ function runTests(): void
 {
     runCommand(
         message: 'Running tests...',
-        command: 'php artisan test --compact --parallel --exclude-group=browser',
+        command: 'php artisan test --compact --testsuite=Unit,Feature',
         failureMessage: 'Some tests are failing. Please fix them first.',
     );
 }
