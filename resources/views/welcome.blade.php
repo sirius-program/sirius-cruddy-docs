@@ -34,11 +34,4 @@
             <article><span class="principle-number">03 / CONFIDENCE</span><h3>Test the foundation first</h3><p>Executable architecture rules and isolated application tests protect the structure as the generator grows.</p><a href="{{ route('docs') }}" wire:navigate>Follow development <span aria-hidden="true">↗</span></a></article>
         </div>
     </section>
-    <section class="roadmap-section site-width">
-        <div><p class="eyebrow">LIVE DEMOS</p><h2>Try the book catalog</h2><p>Create, edit, delete and restore sample books in your own browser session.</p></div>
-        <div class="roadmap-details">
-            <div><p><strong>Pages</strong><small>Open a dedicated page for each book or form.</small></p><x-sirius::button as="a" :href="route('demo.pages.index')" wire:navigate>Pages demo</x-sirius::button></div>
-            <div><p><strong>Dialogs</strong><small>Read and edit books from the list.</small></p><x-sirius::button as="a" :href="route('demo.dialogs.index')" wire:navigate>Dialogs demo</x-sirius::button></div>
-        </div>
-    </section>
 </x-docs-layout>

@@ -27,7 +27,7 @@
     <p>Choose separate Create and Edit pages for direct links, or open forms in dialogs on the Index to keep the current search and page. Both layouts validate fields on submission and show a success toast after the action commits.</p>
     <p>Customize shared columns and filters in <code>App\Traits\DefaultTableColumns</code> and <code>App\Traits\DefaultTableFilters</code>. The <code>YesNo</code> and <code>Operation</code> enums in <code>App\Enums</code> supply translated labels and presentation defaults. The generator preserves these files on subsequent runs.</p>
     <p>Filter the table before selecting rows. Bulk Delete, Restore and Permanent Delete act on the entire confirmed selection in one transaction. If a policy denies an operation or a row changes deletion state, the action rolls back.</p>
-    <p>Consumer CRUD routes retain authentication and policy defaults. This public documentation website has no login or account features. Its public demos use separate session access rules.</p>
+    <p>Consumer CRUD routes retain authentication and policy defaults. This public documentation website has no login or account features.</p>
 
     <h2 id="boundaries" tabindex="-1">Executable boundaries</h2>
     <p>The test suite checks strict types, dependencies, action entry points, component inheritance, and direct persistence calls. Representative application fixtures exercise valid and rejected writes with an isolated SQLite database. Generated Pest suites exercise the resource in your own application.</p>

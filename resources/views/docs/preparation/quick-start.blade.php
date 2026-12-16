@@ -3,10 +3,9 @@
         'prepare' => 'Prepare a book',
         'generate' => 'Generate the catalog',
         'open' => 'Open the Index',
-        'demos' => 'Compare the live demos',
     ]"
 >
-    <x-header section="Preparation" title="Quick start" lead="Build a book catalog from a single required title and try both layouts in the live demos." />
+    <x-header section="Preparation" title="Quick start" lead="Generate a resource in your Laravel application and run its first feature test." />
 
     <h2 id="prepare" tabindex="-1">Prepare a book</h2>
     <p>Complete <x-sirius::link :href="route('started.installation')" wire:navigate>Installation</x-sirius::link> in a development application. If you already have a migrated model, substitute its name for <code>Book</code> throughout the guide. Otherwise create a model and migration.</p>
@@ -43,10 +42,6 @@
     <p>Configure <x-sirius::link :href="route('customization.actions-and-policies')" wire:navigate>policy permissions</x-sirius::link> for your test user. Sign in and open the reviewed Index URL. Create a book titled <em>Field Notes</em>, view it, edit the title and confirm the change in the list.</p>
     <p>Adapt the <x-sirius::link :href="route('verification.testing')" wire:navigate>Pest fixtures</x-sirius::link> to your application, then run the generated feature test.</p>
     <x-docs-code language="Shell" source="php vendor/bin/pest tests/Feature/Crud/BookTest.php" />
-
-    <h2 id="demos" tabindex="-1">Compare the live demos</h2>
-    <p>Open the <x-sirius::link :href="route('demo.pages.index')" wire:navigate>Pages demo</x-sirius::link> and add a title. Switch to the <x-sirius::link :href="route('demo.dialogs.index')" wire:navigate>Dialogs demo</x-sirius::link> in the same browser and edit it without leaving the list. Both demos use one library per session.</p>
-    <p>Delete the book and filter by <strong>Is Trashed? → Yes</strong> to restore it. Choose <strong>Reset demo library</strong> to restore the two initial books in both layouts.</p>
 
     <div class="doc-next">
         <x-sirius::link :href="route('started.changelog')" wire:navigate>← Changelog</x-sirius::link>

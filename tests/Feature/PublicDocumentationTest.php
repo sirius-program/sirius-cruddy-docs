@@ -17,13 +17,14 @@ test('documentation pages are public and render Sirius UI', function (string $pa
     ['/getting-started/architecture', 'Clear responsibilities in every layer.'],
 ]);
 
-test('the homepage links to the quick start and both working demos', function (): void {
+test('the homepage links to the quick start', function (): void {
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('Your models.')
         ->assertSee('make:crud --check')
         ->assertSee('Generate Livewire scaffolds')
-        ->assertSee(route('preparation.quick-start'))->assertSee(route('demo.pages.index'))->assertSee(route('demo.dialogs.index'));
+        ->assertSee(route('preparation.quick-start'))
+        ->assertDontSee('/demos/');
 });
 
 it('renders each navigation entry with matching breadcrumbs and working section anchors', function (): void {
@@ -47,13 +48,21 @@ it('renders each navigation entry with matching breadcrumbs and working section 
     $this->get('/docs/guides/private')->assertNotFound();
 });
 
-it('connects the book tutorial to the generated tests and live demos', function (): void {
+it('connects the book tutorial to the generated tests', function (): void {
     $this->get('/preparation/quick-start')->assertOk()
         ->assertSee('data-copy-code', false)
         ->assertSee('php artisan make:crud --model=Book --export=crud/book.json')
-        ->assertSee(route('verification.testing'))
-        ->assertSee(route('demo.pages.index'))
-        ->assertSee(route('demo.dialogs.index'));
+        ->assertSee(route('verification.testing'));
+});
+
+it('does not expose the retired catalog or its endpoints', function (): void {
+    foreach (['pages', 'pages/create', 'pages/1', 'pages/1/edit', 'dialogs', 'shelves'] as $path) {
+        $this->get('/demos/' . $path)->assertNotFound();
+    }
+
+    foreach (['pages', 'dialogs'] as $layout) {
+        $this->post('/demos/' . $layout . '/reset')->assertNotFound();
+    }
 });
 
 it('displays the full project license', function (): void {

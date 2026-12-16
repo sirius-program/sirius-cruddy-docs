@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "sirius/cruddy-docs",
     "type": "project",
-    "description": "Documentation and Livewire demos for Sirius Cruddy.",
+    "description": "Documentation for Sirius Cruddy.",
     "keywords": [
         "laravel",
         "framework"

@@ -9,7 +9,7 @@
     <x-header section="Customization" title="Layouts and tables" lead="Customize the list, detail view and forms without changing how the resource is saved." />
 
     <h2 id="screens" tabindex="-1">Choose the interaction</h2>
-    <p>Use <x-sirius::link :href="route('demo.pages.index')" wire:navigate>Pages</x-sirius::link> when users need a shareable detail URL. Use <x-sirius::link :href="route('demo.dialogs.index')" wire:navigate>Dialogs</x-sirius::link> to edit a book while keeping the current search and page. The modal opens after the selected data loads.</p>
+    <p>Use <strong>Pages</strong> when users need a shareable detail URL. Use <strong>Dialogs</strong> to edit a resource while keeping the current search and page. The modal opens after the selected data loads.</p>
     <p>Check which fields appear in the table, detail and form. Keep secrets out of visible columns and search. Generated edit forms leave passwords blank.</p>
 
     <h2 id="columns" tabindex="-1">Adjust the table</h2>

@@ -406,58 +406,6 @@ h3 {
     color: var(--sir-color-primary);
 }
 
-/* Development roadmap */
-
-.roadmap-section {
-    display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    gap: 80px;
-    padding: 46px 0 76px;
-    border-top: 1px solid var(--sir-color-border);
-}
-
-.roadmap-section h2 {
-    margin: 18px 0;
-}
-
-.roadmap-section > div > p:not(.eyebrow) {
-    color: var(--sir-color-muted);
-    font-size: 13px;
-    line-height: 1.8;
-    max-width: 370px;
-}
-
-.roadmap-details > div {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 21px 0;
-    border-bottom: 1px solid var(--sir-color-border);
-}
-
-.roadmap-details > div > span:first-child {
-    font: 11px ui-monospace,monospace;
-    color: var(--sir-color-muted);
-}
-
-.roadmap-details p {
-    flex: 1;
-}
-
-.roadmap-details strong {
-    display: block;
-    font-size: 14px;
-    font-weight: 550;
-}
-
-.roadmap-details small {
-    display: block;
-    font-size: 12px;
-    color: var(--sir-color-muted);
-    margin-top: 6px;
-    line-height: 1.6;
-}
-
 /* Landing page footer */
 
 .site-footer {
@@ -732,12 +680,6 @@ h3 {
 
     .principle-grid p {
         max-width: none;
-    }
-
-    .roadmap-section {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding-bottom: 50px;
     }
 
     .site-footer {

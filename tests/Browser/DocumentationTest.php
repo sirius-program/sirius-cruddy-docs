@@ -146,7 +146,7 @@ it('switches between package and documentation changes after Livewire navigation
         ->click('[role="tab"]:has-text("Documentation")')
         ->assertVisible('[data-changelog="documentation"] h3')
         ->assertNotPresent('[data-changelog="package"]:visible')
-        ->click('[role="tab"]:has-text("Cruddy package")')
+        ->click('[role="tab"]:has-text("Package")')
         ->assertVisible('[data-changelog="package"]')
         ->assertNoJavaScriptErrors();
 });

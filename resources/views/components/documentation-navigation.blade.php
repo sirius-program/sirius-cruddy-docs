@@ -10,10 +10,6 @@
             @endforeach
         </x-sirius::menu.category>
     @endforeach
-    <x-sirius::menu.category title="Live demos" class="cruddy-docs-nav-section">
-        <x-sirius::menu.item icon="heroicon-s-document-duplicate" :link="route('demo.pages.index')" wire:navigate :active="$section === 'demo.pages'">Pages demo</x-sirius::menu.item>
-        <x-sirius::menu.item icon="heroicon-s-window" :link="route('demo.dialogs.index')" wire:navigate :active="$section === 'demo.dialogs'">Dialogs demo</x-sirius::menu.item>
-    </x-sirius::menu.category>
     <x-sirius::menu.category title="Resources" class="cruddy-docs-nav-section">
         <x-sirius::menu.item icon="heroicon-o-code-bracket" link="https://github.com/sirius-program/sirius-cruddy" target="_blank">Source repository</x-sirius::menu.item>
         <x-sirius::menu.item icon="heroicon-o-sparkles" link="https://github.com/sirius-program/sirius-ui" target="_blank">Sirius UI</x-sirius::menu.item>

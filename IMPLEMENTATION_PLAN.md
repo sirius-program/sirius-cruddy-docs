@@ -12,7 +12,7 @@ Status: Phases 0–15 implemented. Local release verification is complete. Publi
 
 Decision date: November 20, 2026.
 
-Documentation scope revised: November 21, 2026 — use Sirius UI's palette and theme, remove documentation-app authentication, and build a public package-introduction homepage. This supersedes the earlier decision to retain docs login and require authenticated demonstrations. It does not change authentication/policy defaults in generated consumer applications.
+The documentation site uses the Sirius UI palette and theme. It provides public guides without sign-in or writable sample data. Generated applications keep their own authentication and policy defaults.
 
 This plan records the requirements and recommendations accepted during the design interview. The owner subsequently authorized Phases 0 through 7, whose completed checkboxes and evidence appear below. Later phases require an instruction to proceed; completion of a phase does not authorize the next automatically.
 
@@ -23,7 +23,7 @@ Build a Laravel package that provides `php artisan make:crud`. It discovers exis
 | Project | Responsibility |
 | --- | --- |
 | `D:\Projects\sirius-cruddy` | Composer package, generators, publishable stubs, package tests, generated-application fixtures |
-| `D:\Projects\sirius-cruddy-docs` | English implementation plan, public package-introduction homepage, English documentation, Sirius UI theme, anonymous isolated working demonstrations |
+| `D:\Projects\sirius-cruddy-docs` | English implementation plan, public package-introduction homepage, English documentation, Sirius UI theme and navigation |
 | `D:\Projects\sirius-ui` | Read-only local reference for the upstream UI dependency; changes are outside this plan |
 
 Upstream UI: <https://github.com/sirius-program/sirius-ui>.
@@ -516,20 +516,19 @@ Acceptance: a saved configuration reproduces reviewed output without prompts, an
 
 Acceptance: generated suites execute successfully for supported reference fixtures, and unsupported application-specific fixture needs are clearly reported.
 
-### Phase 14 — Documentation and working demonstrations
+### Phase 14 — Public documentation
 
-Documentation already grows in every phase. Phase 1 delivers the public homepage, Sirius theme, and authentication removal; this phase completes navigation, examples, and end-to-end demonstrations without reintroducing authentication.
+The site guides developers from installation to generating, customizing and testing a resource in their own Laravel application.
 
 - [x] Complete English guides for installation, compatibility, quick start, architecture, discovery, databases, fields, validation, operations, layouts, routes, policies, stubs, configuration files, testing, and troubleshooting.
-- [x] Use Sirius UI throughout documentation navigation/forms/demonstrations and align light/dark semantic tokens with the upstream palette.
-- [x] Refresh the homepage introduction, supported-feature descriptions, quick-start links, and page/dialog previews to reflect the implemented package rather than planned capabilities.
+- [x] Use Sirius UI for documentation navigation and align light and dark themes with the upstream palette.
+- [x] Keep the homepage and quick start aligned with the available package features.
 - [x] Remove obsolete Flux dependencies only after remaining usages are migrated and tested; keep the documentation site free of authentication/account features.
-- [x] Keep documentation and demonstrations accessible without login. Scope writable demo data to each anonymous session with synthetic fixtures, CSRF protection, and server-side validation; do not expose shared application data for unrestricted writes.
-- [x] Provide working page-mode and dialog-mode examples with synthetic data, scoped demo policies, enum fields, a same-origin select endpoint, and soft-delete examples.
-- [x] Isolate demonstration state from real application data and make resetting demo fixtures explicit and limited to the demo environment.
-- [x] Show demo-specific guest/session authorization explicitly; reject cross-session access and keep the generator's authenticated routes and deny-by-default policy scaffold unchanged.
-- [x] Test anonymous homepage/documentation/demo access, session-isolated mutations, removal of auth/account routes, navigation, responsive layouts, dark mode, and both full CRUD journeys in a browser.
-- [x] Finalize the docs README and minimal package README docs link without inventing an unconfigured deployment URL.
+- [x] Explain Pages and Dialogs with examples that readers can run in their own applications.
+- [x] Remove the hosted catalog, its navigation, data endpoints, and session-specific write logic.
+- [x] Check that retired catalog URLs return 404 and the public guides remain accessible.
+- [x] Verify layouts, navigation, responsive behavior and theme switching in a browser.
+- [x] Link to the documentation from the package README.
 - [x] Run both projects' `composer test`, docs/browser acceptance tests, and the docs production asset build.
 
 Acceptance: a developer can install the package, generate either layout, customize stubs, and understand required policy/fixture changes using the docs alone.
@@ -570,7 +569,7 @@ Acceptance: release artifacts install cleanly, the documented matrix is backed b
 | Real-database integration | Actual schema and persistence behavior | Driver metadata, keys, constraints, enums, custom connections |
 | Generated-app feature | Actual generated code | Routes, policies, validation, writes, soft deletes, passwords |
 | Browser | Livewire/Sirius behavior | Both layouts, canonical values, dialog lifecycle, focus, errors |
-| Documentation app | Docs/demo application behavior | Public package homepage/docs, no auth/account routes, anonymous session-isolated demo writes, navigation, Sirius themes |
+| Documentation app | Public documentation | Homepage, guides, navigation, responsive layouts and Sirius UI themes |
 
 Use behavior-focused feature tests for framework interactions and unit tests for framework-independent logic. Follow existing project test conventions. Use factories where appropriate, create only necessary records, prevent unintended network calls, and keep time/randomness deterministic where they affect assertions. Do not mock the query builder to claim real database behavior.
 
@@ -586,7 +585,7 @@ No universal coverage percentage replaces the acceptance criteria. Each inferred
 - [ ] Architecture, package, generated-app, browser, and real-database checks pass for the documented support matrix.
 - [ ] Each completed phase has new/updated docs, appropriate README updates, and recorded `composer test` results for all changed projects.
 - [ ] Both projects contain the complete Sirius UI AI skill and durable execution rules.
-- [ ] The docs palette and light/dark theme match Sirius UI, the public homepage introduces the package, authentication/account features are removed, and both demo layouts work without login using isolated session data.
+- [ ] The public homepage introduces the package. The guides explain both layouts, match the Sirius UI themes and require no login.
 - [ ] Known limitations and required application-specific customizations are explicit; no unchecked required item is reported complete.
 
 ## 8. Execution evidence log
@@ -846,10 +845,10 @@ Planning-only verification belongs in a separate note below; it does not complet
 - The docs gate passed 29 tests with 36 assertions. All 14 docs browser scenarios passed with 297 assertions after updating the bulk-delete assertion to the operation-specific success text. The docs asset build passed with warnings about optional font optimization and chunk size. Cruddy's Rector check reported the existing deprecated earlyReturn preset.
 - See [generated tests and fixture customization](GENERATED_TESTS.md).
 
-### Phase 14 — Documentation and working demonstrations (December 11, 2026)
+### Phase 14 — Original documentation release (December 11, 2026)
 
-- Published 13 English guides through the documentation navigation, including the [quick start](QUICK_START.md) and [troubleshooting](TROUBLESHOOTING.md). The homepage links to both working layouts.
-- The Pages and Dialogs demos share a session-scoped library, guest policy and transactional actions. Both support enum and remote shelf selection, validation, soft deletion, restoration and permanent deletion. A CSRF-protected reset restores only the current session's sample books.
+- Published 13 English guides, including the quick start and troubleshooting articles.
+- The original release included a session-scoped catalog for Pages and Dialogs. The catalog and its write endpoints have since been retired.
 - Feature tests exercised forged keys, mixed-session bulk selections, reset isolation and invalid input. Chromium completed both CRUD journeys, including mobile layout and theme switching.
 - On Windows, the Cruddy SQLite gate passed 284 tests with 1,350 assertions and one platform-specific skip. The docs gate passed 34 tests with 99 assertions. All 16 docs browser scenarios passed with 337 assertions. The production asset build passed with a JavaScript chunk-size warning.
 

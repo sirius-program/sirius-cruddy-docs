@@ -26,7 +26,7 @@
     <p>Generated output includes focused actions, Livewire classes, Blade views, named routes, and Pest tests. You can publish and customize the CRUD stubs now. Export a reviewed configuration to JSON and import it for noninteractive generation.</p>
 
     <h2 id="read-next" tabindex="-1">Read next</h2>
-    <p>Already installed Cruddy? Follow the <x-sirius::link :href="route('preparation.quick-start')" wire:navigate>Book quick start</x-sirius::link> or try the <x-sirius::link :href="route('demo.pages.index')" wire:navigate>Pages</x-sirius::link> and <x-sirius::link :href="route('demo.dialogs.index')" wire:navigate>Dialogs</x-sirius::link> demos with sample books.</p>
+    <p>Already installed Cruddy? Follow the <x-sirius::link :href="route('preparation.quick-start')" wire:navigate>Book quick start</x-sirius::link> to generate your first resource.</p>
     <div class="doc-next">
         <x-sirius::link :href="route('started.installation')" wire:navigate>Set up the development package →</x-sirius::link>
         <x-sirius::link :href="route('started.architecture')" wire:navigate>Understand the architecture →</x-sirius::link>
