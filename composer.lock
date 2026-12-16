@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e0b4d9bb09e366105e32c7419f2705a3",
+    "content-hash": "b29ff9af9bf150af41a34da951fea476",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -3796,11 +3796,17 @@
         },
         {
             "name": "sirius/cruddy",
-            "version": "dev-master",
+            "version": "v0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/sirius-program/sirius-cruddy.git",
+                "reference": "2bfacb26d34a074b5e952bfd27d4043fc49c735e"
+            },
             "dist": {
-                "type": "path",
-                "url": "../sirius-cruddy",
-                "reference": "82f46cd9cc5c98f8edb2f3e3cf06b09c7158bce6"
+                "type": "zip",
+                "url": "https://api.github.com/repos/sirius-program/sirius-cruddy/zipball/2bfacb26d34a074b5e952bfd27d4043fc49c735e",
+                "reference": "2bfacb26d34a074b5e952bfd27d4043fc49c735e",
+                "shasum": ""
             },
             "require": {
                 "ezyang/htmlpurifier": "^4.18",
@@ -3835,86 +3841,7 @@
                     "Sirius\\Cruddy\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Tests\\": "tests/",
-                    "App\\": "tests/Fixtures/Application/app/"
-                }
-            },
-            "archive": {
-                "exclude": [
-                    "/.env*",
-                    "/.agents",
-                    "/.github",
-                    "/.phpunit.cache",
-                    "/.phpstan.cache",
-                    "/.pest",
-                    "/vendor",
-                    "/tests",
-                    "/composer.lock",
-                    "/AGENTS.md",
-                    "/test.php",
-                    "/phpunit*.xml",
-                    "/phpstan.neon",
-                    "/rector.php",
-                    "/pint.json",
-                    "/peck.json"
-                ]
-            },
-            "scripts": {
-                "lint": [
-                    "pint --parallel"
-                ],
-                "lint:check": [
-                    "pint --parallel --test"
-                ],
-                "ci:check": [
-                    "Composer\\Config::disableProcessTimeout",
-                    "@test"
-                ],
-                "types:check": [
-                    "phpstan analyse --memory-limit=2G"
-                ],
-                "typos:check": [
-                    "peck"
-                ],
-                "typos": [
-                    "peck --ignore-all"
-                ],
-                "refactor:check": [
-                    "rector --dry-run"
-                ],
-                "refactor": [
-                    "rector"
-                ],
-                "test": [
-                    "@php test.php"
-                ],
-                "check": [
-                    "@test"
-                ],
-                "post-autoload-dump": [
-                    "@composer run prepare"
-                ],
-                "prepare": [
-                    "@php vendor/bin/testbench package:discover --ansi"
-                ],
-                "test:generated": [
-                    "@php tests/Acceptance/run.php"
-                ],
-                "test:generated-browser": [
-                    "@php tests/Acceptance/run.php --browser"
-                ],
-                "test:deployment": [
-                    "@php tests/Deployment/run.php"
-                ],
-                "test:release": [
-                    "@php tests/Deployment/run.php --release"
-                ],
-                "test:database": [
-                    "@php vendor/bin/pest --configuration=phpunit.database.xml --compact"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -3942,10 +3869,7 @@
                 "issues": "https://github.com/sirius-program/sirius-cruddy/issues",
                 "source": "https://github.com/sirius-program/sirius-cruddy"
             },
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "time": "2026-12-16T11:52:44+00:00"
         },
         {
             "name": "sirius/ui",
@@ -12625,9 +12549,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "sirius/cruddy": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {

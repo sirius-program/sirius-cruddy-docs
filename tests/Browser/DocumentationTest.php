@@ -78,7 +78,7 @@ it('copies exact multiline code and keeps copy feedback local to its block', fun
 
     $page->click(':nth-child(1 of [data-docs-code]) [data-copy-code]')->assertSeeIn(':nth-child(1 of [data-docs-code]) [data-copy-label]', 'Copied');
 
-    expect($page->script('window.copiedCode'))->toBe("composer config repositories.sirius-cruddy path ../sirius-cruddy\ncomposer require sirius/ui\ncomposer require --dev sirius/cruddy:@dev");
+    expect($page->script('window.copiedCode'))->toBe("composer require sirius/ui\ncomposer require --dev sirius/cruddy");
     $page->assertSeeIn(':nth-child(2 of [data-docs-code]) [data-copy-code]', 'Copy')->assertNoJavaScriptErrors();
 });
 
@@ -141,10 +141,10 @@ it('switches between package and documentation changes after Livewire navigation
         ->assertSee('sirius-cruddy:skills:install')
         ->click('aside a[href$="/getting-started/changelog"]')
         ->assertPathIs('/getting-started/changelog')
-        ->assertVisible('[data-changelog="package"] h3')
+        ->assertVisible('[data-changelog="package"] > h3:first-of-type')
         ->assertNotPresent('[data-changelog="documentation"]:visible')
         ->click('[role="tab"]:has-text("Documentation")')
-        ->assertVisible('[data-changelog="documentation"] h3')
+        ->assertVisible('[data-changelog="documentation"] > h3:first-of-type')
         ->assertNotPresent('[data-changelog="package"]:visible')
         ->click('[role="tab"]:has-text("Package")')
         ->assertVisible('[data-changelog="package"]')

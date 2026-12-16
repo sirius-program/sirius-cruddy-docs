@@ -24,9 +24,10 @@
     </ul>
 
     <h2 id="install-package" tabindex="-1">Install the development package</h2>
-    <p>Until a Cruddy release is published, clone the repository next to your Laravel application. Run these commands from the application root. If your checkout has a different folder name, adjust <code>../sirius-cruddy</code> in the first command.</p>
+    <p>Run these commands from your Laravel application root. Composer installs the latest compatible release of <x-sirius::link href="https://packagist.org/packages/sirius/cruddy">Sirius Cruddy</x-sirius::link> from Packagist.</p>
     @include('partials.code.install-dev-package')
-    <p>Laravel discovers the provider automatically. Install Sirius UI as a production dependency and configure its assets. This package runs during development. Deploy the generated files with <code>composer install --no-dev</code>. For rich text, also run <code>composer require ezyang/htmlpurifier</code>. Resources that generate breadcrumb routes require <code>diglactic/laravel-breadcrumbs</code> in production.</p>
+    <p>Laravel discovers the provider automatically. Cruddy generates your files during development. The generated screens use Sirius UI in production, so keep it in <code>require</code> and configure its assets before deploying with <code>composer install --no-dev</code>.</p>
+    <p>For rich text, also run <code>composer require ezyang/htmlpurifier</code>. Resources that generate breadcrumb routes require <code>diglactic/laravel-breadcrumbs</code> in production.</p>
 
     <h2 id="check-application" tabindex="-1">Check your application</h2>
     @include('partials.code.make-crud-check')

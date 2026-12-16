@@ -1,1 +1,1 @@
-<x-docs-code :source="'composer config repositories.sirius-cruddy path ../sirius-cruddy' . PHP_EOL . 'composer require sirius/ui' . PHP_EOL . 'composer require --dev sirius/cruddy:@dev'" />
+<x-docs-code :source="'composer require sirius/ui' . PHP_EOL . 'composer require --dev sirius/cruddy'" />
