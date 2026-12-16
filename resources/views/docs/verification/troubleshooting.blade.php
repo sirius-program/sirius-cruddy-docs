@@ -13,7 +13,7 @@
     @php
         $example = <<<'EXAMPLE'
             php artisan make:crud --check
-            php artisan sirius-builder:inspect --model=Book
+            php artisan sirius-cruddy:inspect --model=Book
             EXAMPLE;
     @endphp
     <x-docs-code language="Shell" :source="$example" />

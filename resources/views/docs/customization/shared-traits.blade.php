@@ -8,8 +8,8 @@
     <x-header section="Customization" title="Shared traits" lead="Change one screen locally or share a default across all generated resources." />
 
     <h2 id="scope" tabindex="-1">Choose the scope</h2>
-    <p>Builder creates missing shared files once under <code>app/Traits</code>. Later runs keep your copies. Editing a trait affects every component that imports it. A method on a component takes precedence over the matching trait method.</p>
-    <div class="builder-guide-table">
+    <p>This package creates missing shared files once under <code>app/Traits</code>. Later runs keep your copies. Editing a trait affects every component that imports it. A method on a component takes precedence over the matching trait method.</p>
+    <div class="cruddy-guide-table">
         <table>
             <thead><tr><th>Trait</th><th>Responsibility</th></tr></thead>
             <tbody>

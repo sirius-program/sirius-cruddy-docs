@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/livewire-starter-kit",
+    "name": "sirius/cruddy-docs",
     "type": "project",
-    "description": "The official Laravel starter kit for Livewire.",
+    "description": "Documentation and Livewire demos for Sirius Cruddy.",
     "keywords": [
         "laravel",
         "framework"
@@ -16,7 +16,7 @@
         "laravel/tinker": "^3.0",
         "livewire/blaze": "^1.0",
         "livewire/livewire": "^4.1",
-        "sirius/laravel-builder": "@dev",
+        "sirius/cruddy": "@dev",
         "sirius/ui": "^0.1.2"
     },
     "require-dev": {
@@ -129,9 +129,12 @@
     "prefer-stable": true,
     "repositories": [
         {
-            "name": "sirius-builder",
+            "name": "sirius-cruddy",
             "type": "path",
-            "url": "../sirius-laravel-builder"
+            "url": "../sirius-cruddy",
+            "options": {
+                "symlink": true
+            }
         }
     ]
 }

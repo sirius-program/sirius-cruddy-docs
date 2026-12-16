@@ -8,10 +8,10 @@
     <x-header
         section="Getting Started"
         title="Introduction"
-        lead="Get to know the core concepts behind Sirius Builder."
+        lead="Get to know the core concepts behind Sirius Cruddy."
     />
 
-    <p>Sirius Builder turns an Eloquent model and its database table into a working Livewire resource. You choose the fields and operations. Builder generates editable Laravel code with Sirius UI components.</p>
+    <p>Sirius Cruddy turns an Eloquent model and its database table into a working Livewire resource. You choose the fields and operations. This package generates editable Laravel code with Sirius UI components.</p>
     <x-sirius::message variant="info">Run <code>php artisan make:crud</code> to configure a resource and review its files and routes. Choose Generate to write the reviewed scaffolds.</x-sirius::message>
 
     <h2 id="available-today" tabindex="-1">Available today</h2>
@@ -26,7 +26,7 @@
     <p>Generated output includes focused actions, Livewire classes, Blade views, named routes, and Pest tests. You can publish and customize the CRUD stubs now. Export a reviewed configuration to JSON and import it for noninteractive generation.</p>
 
     <h2 id="read-next" tabindex="-1">Read next</h2>
-    <p>Already installed Builder? Follow the <x-sirius::link :href="route('preparation.quick-start')" wire:navigate>Book quick start</x-sirius::link> or try the <x-sirius::link :href="route('demo.pages.index')" wire:navigate>Pages</x-sirius::link> and <x-sirius::link :href="route('demo.dialogs.index')" wire:navigate>Dialogs</x-sirius::link> demos with sample books.</p>
+    <p>Already installed Cruddy? Follow the <x-sirius::link :href="route('preparation.quick-start')" wire:navigate>Book quick start</x-sirius::link> or try the <x-sirius::link :href="route('demo.pages.index')" wire:navigate>Pages</x-sirius::link> and <x-sirius::link :href="route('demo.dialogs.index')" wire:navigate>Dialogs</x-sirius::link> demos with sample books.</p>
     <div class="doc-next">
         <x-sirius::link :href="route('started.installation')" wire:navigate>Set up the development package →</x-sirius::link>
         <x-sirius::link :href="route('started.architecture')" wire:navigate>Understand the architecture →</x-sirius::link>

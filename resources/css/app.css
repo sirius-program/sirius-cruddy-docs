@@ -8,7 +8,7 @@
 
 /* Browser fixtures generate their Blade views outside the application. */
 
-@source '../../vendor/sirius/laravel-builder/src/Generators';
+@source '../../vendor/sirius/cruddy/src/Generators';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -812,20 +812,20 @@ h3 {
 
 /* Documentation shell follows Sirius UI docs; homepage styles stay independent. */
 
-.builder-docs-shell {
+.cruddy-docs-shell {
     min-height: 100dvh;
 }
 
-.builder-docs-sidebar {
+.cruddy-docs-sidebar {
     display: none;
 }
 
-.builder-docs-workspace {
+.cruddy-docs-workspace {
     min-width: 0;
     min-height: 100dvh;
 }
 
-.builder-docs-header {
+.cruddy-docs-header {
     position: sticky;
     top: 0;
     z-index: 30;
@@ -839,28 +839,28 @@ h3 {
     background: var(--sir-color-surface);
 }
 
-.builder-docs-heading {
+.cruddy-docs-heading {
     display: flex;
     align-items: center;
     gap: .75rem;
     min-width: 0;
 }
 
-.builder-docs-title {
+.cruddy-docs-title {
     font-size: 1rem;
     font-weight: 600;
     margin: 0 0 .25rem;
 }
 
-.builder-docs-header .sir-breadcrumb {
+.cruddy-docs-header .sir-breadcrumb {
     font-size: .75rem;
 }
 
-.builder-docs-brand {
+.cruddy-docs-brand {
     padding: 1.25rem 1rem;
 }
 
-.builder-docs-brand-link {
+.cruddy-docs-brand-link {
     display: flex;
     align-items: center;
     gap: .75rem;
@@ -870,7 +870,7 @@ h3 {
     text-decoration: none;
 }
 
-.builder-docs-brand-icon {
+.cruddy-docs-brand-icon {
     display: grid;
     place-items: center;
     width: 2rem;
@@ -880,7 +880,7 @@ h3 {
     color: var(--sir-color-on-primary);
 }
 
-.builder-docs-scroll {
+.cruddy-docs-scroll {
     min-height: 0;
     flex: 1;
     overflow-y: auto;
@@ -888,11 +888,11 @@ h3 {
     padding: 0 .5rem 1rem;
 }
 
-.builder-docs-nav-section {
+.cruddy-docs-nav-section {
     margin-top: 1rem;
 }
 
-.builder-docs-nav-section > h2 {
+.cruddy-docs-nav-section > h2 {
     padding: .25rem .75rem .5rem;
     font-size: .75rem;
     font-weight: 600;
@@ -900,49 +900,49 @@ h3 {
     color: var(--sir-color-muted);
 }
 
-.builder-docs-status {
+.cruddy-docs-status {
     padding: 1rem;
 }
 
-.builder-docs-main {
+.cruddy-docs-main {
     min-width: 0;
     padding: 2rem 1rem;
     outline: none;
 }
 
-.builder-docs-main .docs-content {
+.cruddy-docs-main .docs-content {
     max-width: 64rem;
 }
 
-.builder-docs-main .docs-content > :first-child {
+.cruddy-docs-main .docs-content > :first-child {
     margin-top: 0;
 }
 
-.builder-docs-main .docs-content h1 {
+.cruddy-docs-main .docs-content h1 {
     font-size: 2rem;
     line-height: 1.25;
     letter-spacing: -.04em;
 }
 
-.builder-docs-main .docs-content .lead {
+.cruddy-docs-main .docs-content .lead {
     font-size: 1rem;
 }
 
-.builder-docs-main .docs-content h2 {
+.cruddy-docs-main .docs-content h2 {
     font-size: 1.25rem;
     letter-spacing: -.02em;
 }
 
-.builder-docs-main .docs-content p, .builder-docs-main .docs-content li, .builder-docs-main .docs-content dd {
+.cruddy-docs-main .docs-content p, .cruddy-docs-main .docs-content li, .cruddy-docs-main .docs-content dd {
     font-size: .875rem;
 }
 
-.builder-docs-separator {
+.cruddy-docs-separator {
     margin-block: 3rem 1.5rem;
     max-width: 64rem;
 }
 
-.builder-docs-footer {
+.cruddy-docs-footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -952,31 +952,31 @@ h3 {
     color: var(--sir-color-muted);
 }
 
-.builder-docs-mobile-navigation {
+.cruddy-docs-mobile-navigation {
     width: 18rem;
     max-width: 100vw;
 }
 
-.builder-docs-mobile-header {
+.cruddy-docs-mobile-header {
     padding: 1rem;
 }
 
-.builder-docs-mobile-body {
+.cruddy-docs-mobile-body {
     padding: .5rem;
 }
 
 @media (min-width:40rem) {
-    .builder-docs-main {
+    .cruddy-docs-main {
         padding: 2rem;
     }
 
-    .builder-docs-header {
+    .cruddy-docs-header {
         padding-inline: 2rem;
     }
 }
 
 @media (min-width:64rem) {
-    .builder-docs-sidebar {
+    .cruddy-docs-sidebar {
         position: fixed;
         inset-block: 0;
         inset-inline-start: 0;
@@ -988,18 +988,18 @@ h3 {
         background: var(--sir-color-surface);
     }
 
-    .builder-docs-workspace {
+    .cruddy-docs-workspace {
         margin-inline-start: 16rem;
     }
 
-    .builder-docs-mobile-toggle {
+    .cruddy-docs-mobile-toggle {
         display: none;
     }
 }
 
 /* Match the Sirius UI documentation typography without changing the landing page. */
 
-.builder-docs-shell {
+.cruddy-docs-shell {
     --docs-font-family: var(--sir-font-family, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
     --docs-font-family-mono: var(--sir-font-family-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
     --docs-font-size-xs: var(--sir-font-size-xs, .75rem);
@@ -1015,37 +1015,37 @@ h3 {
     line-height: 1.5;
 }
 
-.builder-docs-shell pre, .builder-docs-shell code {
+.cruddy-docs-shell pre, .cruddy-docs-shell code {
     font-family: var(--docs-font-family-mono);
 }
 
-.builder-docs-main .docs-content h1 {
+.cruddy-docs-main .docs-content h1 {
     font-size: var(--docs-font-size-3xl);
     line-height: 1.2;
     font-weight: 600;
     letter-spacing: normal;
 }
 
-.builder-docs-main .docs-content h2 {
+.cruddy-docs-main .docs-content h2 {
     font-size: var(--docs-font-size-xl);
     line-height: 1.4;
     font-weight: 500;
     letter-spacing: normal;
 }
 
-.builder-docs-main .docs-content h3 {
+.cruddy-docs-main .docs-content h3 {
     font-size: var(--docs-font-size-lg);
     line-height: 1.55;
     font-weight: 500;
     letter-spacing: normal;
 }
 
-.builder-docs-main .docs-content p, .builder-docs-main .docs-content li, .builder-docs-main .docs-content dd, .builder-docs-main .docs-content dt, .builder-docs-main .docs-content .lead {
+.cruddy-docs-main .docs-content p, .cruddy-docs-main .docs-content li, .cruddy-docs-main .docs-content dd, .cruddy-docs-main .docs-content dt, .cruddy-docs-main .docs-content .lead {
     font-size: var(--docs-font-size-base);
     line-height: 1.5;
 }
 
-.builder-docs-main .docs-content .eyebrow {
+.cruddy-docs-main .docs-content .eyebrow {
     font-family: var(--docs-font-family);
     font-size: var(--docs-font-size-sm);
     line-height: 1.43;
@@ -1054,75 +1054,75 @@ h3 {
     color: var(--sir-color-muted);
 }
 
-.builder-docs-main .docs-content pre, .builder-docs-main .doc-next {
+.cruddy-docs-main .docs-content pre, .cruddy-docs-main .doc-next {
     font-size: var(--docs-font-size-sm);
     line-height: 1.43;
 }
 
-.builder-docs-main .docs-content p code, .builder-docs-main .docs-content li code {
+.cruddy-docs-main .docs-content p code, .cruddy-docs-main .docs-content li code {
     font-size: inherit;
 }
 
-.builder-docs-title, .builder-docs-brand-link {
+.cruddy-docs-title, .cruddy-docs-brand-link {
     font-size: var(--docs-font-size-base);
 }
 
-.builder-docs-header .sir-breadcrumb, .builder-docs-nav-section > h2, .builder-docs-footer {
+.cruddy-docs-header .sir-breadcrumb, .cruddy-docs-nav-section > h2, .cruddy-docs-footer {
     font-size: var(--docs-font-size-xs);
 }
 
 /* Guide tables */
 
-.builder-guide-table {
+.cruddy-guide-table {
     margin-block: 1rem;
     overflow-x: auto;
     border: 1px solid var(--sir-color-border);
     border-radius: 0.5rem;
 }
 
-.builder-guide-table table {
+.cruddy-guide-table table {
     width: 100%;
     border-collapse: collapse;
     font-size: var(--docs-font-size-sm);
     line-height: 1.5;
 }
 
-.builder-guide-table :is(th, td) {
+.cruddy-guide-table :is(th, td) {
     padding: 0.625rem 0.875rem;
     text-align: start;
     vertical-align: top;
 }
 
-.builder-guide-table th {
+.cruddy-guide-table th {
     background-color: color-mix(in oklch, var(--sir-color-border) 20%, var(--sir-color-surface));
     font-weight: 600;
 }
 
-.builder-guide-table td {
+.cruddy-guide-table td {
     border-top: 1px solid var(--sir-color-border);
 }
 
 /* Centered documentation container */
 
-.builder-docs-container {
+.cruddy-docs-container {
     width: 100%;
     max-width: 80rem;
     margin-inline: auto;
     scroll-margin-top: 6rem;
 }
 
-.builder-docs-container .docs-content {
+.cruddy-docs-container .docs-content {
     max-width: 56rem;
     margin-inline: auto;
 }
 
-.builder-docs-container .builder-docs-separator, .builder-docs-container .builder-docs-footer {
+.cruddy-docs-container .cruddy-docs-separator, .cruddy-docs-container .cruddy-docs-footer {
     max-width: none;
 }
 
 /* Copyable code examples */
 
-.builder-docs-code {
+.cruddy-docs-code {
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--sir-color-border);
@@ -1130,7 +1130,7 @@ h3 {
     margin-block: 1.25rem;
 }
 
-.builder-docs-code-header {
+.cruddy-docs-code-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1142,11 +1142,11 @@ h3 {
     color: var(--sir-color-muted);
 }
 
-.builder-docs-code-header .sir-button {
+.cruddy-docs-code-header .sir-button {
     font-size: inherit;
 }
 
-.builder-docs-main .docs-content .builder-docs-code pre {
+.cruddy-docs-main .docs-content .cruddy-docs-code pre {
     margin: 0;
     border: 0;
     border-radius: 0;
@@ -1157,72 +1157,72 @@ h3 {
 
 /* In-page documentation navigation */
 
-.builder-docs-article-grid {
+.cruddy-docs-article-grid {
     display: grid;
     min-width: 0;
     gap: 2rem;
 }
 
-.builder-docs-article-grid .docs-content {
+.cruddy-docs-article-grid .docs-content {
     width: 100%;
     min-width: 0;
 }
 
-.builder-docs-page-navigation {
+.cruddy-docs-page-navigation {
     order: -1;
     min-width: 0;
 }
 
-.builder-docs-toc {
+.cruddy-docs-toc {
     padding: 1rem;
     border: 1px solid var(--sir-color-border);
     border-radius: .75rem;
     font-size: var(--docs-font-size-sm);
 }
 
-.builder-docs-toc-title {
+.cruddy-docs-toc-title {
     margin-bottom: 1rem;
     font-weight: 600;
 }
 
-.builder-docs-toc-group {
+.cruddy-docs-toc-group {
     margin-bottom: .5rem;
     font-size: var(--docs-font-size-xs);
     color: var(--sir-color-muted);
 }
 
-.builder-docs-toc ul {
+.cruddy-docs-toc ul {
     display: grid;
     gap: .5rem;
     list-style: none;
     padding: 0;
 }
 
-.builder-docs-toc .sir-link {
+.cruddy-docs-toc .sir-link {
     color: var(--sir-color-muted);
 }
 
-.builder-docs-toc .sir-link:hover {
+.cruddy-docs-toc .sir-link:hover {
     color: var(--sir-color-text);
 }
 
-.builder-docs-article-grid .docs-content [id] {
+.cruddy-docs-article-grid .docs-content [id] {
     scroll-margin-top: 6rem;
 }
 
 /* Desktop in-page navigation */
 
 @media (min-width: 80rem) {
-    .builder-docs-article-grid {
+    .cruddy-docs-article-grid {
         grid-template-columns: minmax(0, 1fr) 12rem;
         gap: 2.5rem;
     }
 
-    .builder-docs-page-navigation {
+    .cruddy-docs-page-navigation {
         order: 0;
     }
 
-    .builder-docs-toc {
+    .cruddy-docs-toc {
         position: sticky;
         top: 6rem;
         max-height: calc(100dvh - 8rem);

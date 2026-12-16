@@ -8,10 +8,10 @@
     <x-header section="Getting Started" title="Changelog" lead="Follow changes to the generator and to this documentation site separately." />
 
     <h2 id="release-notes" tabindex="-1">Release notes</h2>
-    <x-sirius::tabs id="builder-changelog" label="Changelog sources" :items="['package' => 'Builder package', 'documentation' => 'Documentation']">
+    <x-sirius::tabs id="cruddy-changelog" label="Changelog sources" :items="['package' => 'Package', 'documentation' => 'Documentation']">
         <x-slot:panel-package>
             <div data-changelog="package">
-                {{ $changelog->builder() ?? 'Package release notes are currently unavailable.' }}
+                {{ $changelog->package() ?? 'Package release notes are currently unavailable.' }}
             </div>
         </x-slot:panel-package>
         <x-slot:panel-documentation>

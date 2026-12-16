@@ -8,19 +8,19 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Vite;
-use Sirius\LaravelBuilder\Definitions\FieldType;
-use Sirius\LaravelBuilder\Definitions\Layout;
-use Sirius\LaravelBuilder\Definitions\ModelDefinition;
-use Sirius\LaravelBuilder\Definitions\OperationSelection;
-use Sirius\LaravelBuilder\Definitions\PolicyDefinition;
-use Sirius\LaravelBuilder\Definitions\ResourceDefinition;
-use Sirius\LaravelBuilder\Definitions\ResourceIdentity;
-use Sirius\LaravelBuilder\Definitions\RouteDefinition;
-use Sirius\LaravelBuilder\Generators\ArtifactWriter;
-use Sirius\LaravelBuilder\Generators\ResourceArtifacts;
-use Sirius\LaravelBuilder\Inference\FieldPlanner;
-use Sirius\LaravelBuilder\Schema\SchemaInspector;
-use Sirius\LaravelBuilder\Support\ResourceNamer;
+use Sirius\Cruddy\Definitions\FieldType;
+use Sirius\Cruddy\Definitions\Layout;
+use Sirius\Cruddy\Definitions\ModelDefinition;
+use Sirius\Cruddy\Definitions\OperationSelection;
+use Sirius\Cruddy\Definitions\PolicyDefinition;
+use Sirius\Cruddy\Definitions\ResourceDefinition;
+use Sirius\Cruddy\Definitions\ResourceIdentity;
+use Sirius\Cruddy\Definitions\RouteDefinition;
+use Sirius\Cruddy\Generators\ArtifactWriter;
+use Sirius\Cruddy\Generators\ResourceArtifacts;
+use Sirius\Cruddy\Inference\FieldPlanner;
+use Sirius\Cruddy\Schema\SchemaInspector;
+use Sirius\Cruddy\Support\ResourceNamer;
 use Tests\Fixtures\BrowserListing;
 
 it('searches the generated index and opens the selected record', function (Layout $layout): void {
@@ -55,7 +55,7 @@ it('searches the generated index and opens the selected record', function (Layou
     $files = new Filesystem;
     $original = base_path();
     $originalLang = lang_path();
-    $temporary = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'builder-read-' . bin2hex(random_bytes(12));
+    $temporary = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'cruddy-read-' . bin2hex(random_bytes(12));
 
     try {
         $files->ensureDirectoryExists($temporary . '/routes');

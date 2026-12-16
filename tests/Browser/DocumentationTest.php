@@ -23,7 +23,7 @@ it('navigates public documentation without authentication', function (): void {
 
 it('persists the anonymous theme preference across navigation and reload', function (): void {
     $page = visit('/')->resize(1440, 1000);
-    $page->script('localStorage.setItem("sirius-builder-theme", "light")');
+    $page->script('localStorage.setItem("sirius-cruddy-theme", "light")');
     $page->refresh()->assertAttribute('[data-theme-toggle]', 'aria-pressed', 'false');
     $page->click('[data-theme-toggle]')->assertAttribute('[data-theme-toggle]', 'aria-pressed', 'true')
         ->assertAttributeContains('html[class]', 'class', 'dark')->screenshot(filename: 'phase-1-home-dark');
@@ -44,7 +44,7 @@ it('keeps homepage and documentation usable on a narrow screen', function (): vo
 
 it('uses the Sirius sidebar and mobile navigation for documentation', function (): void {
     $page = visit('/docs')->resize(1440, 1000);
-    $page->script('localStorage.setItem("sirius-builder-theme", "light")');
+    $page->script('localStorage.setItem("sirius-cruddy-theme", "light")');
     $page->refresh()->assertVisible('aside[aria-label="Documentation sidebar"]')
         ->screenshot(filename: 'docs-sidebar-light');
     $page->click('aside a[href$="/getting-started/installation"]')->assertPathIs('/getting-started/installation');
@@ -63,10 +63,10 @@ it('uses the Sirius sidebar and mobile navigation for documentation', function (
 it('centers documentation and navigates breadcrumbs and back to top', function (): void {
     $page = visit('/getting-started/installation')->resize(1904, 900);
     $page->assertSeeIn('[aria-label="Breadcrumb"]', 'Getting Started');
-    expect($page->script('(() => { const container = document.querySelector("#docs-top").getBoundingClientRect(); const workspace = document.querySelector(".builder-docs-workspace").getBoundingClientRect(); return Math.abs((container.left + container.right) / 2 - (workspace.left + workspace.right) / 2) < 2; })()'))->toBeTrue();
+    expect($page->script('(() => { const container = document.querySelector("#docs-top").getBoundingClientRect(); const workspace = document.querySelector(".cruddy-docs-workspace").getBoundingClientRect(); return Math.abs((container.left + container.right) / 2 - (workspace.left + workspace.right) / 2) < 2; })()'))->toBeTrue();
 
     $page->click('a[href="#docs-top"]');
-    expect($page->script('document.querySelector("#docs-top").getBoundingClientRect().top >= document.querySelector(".builder-docs-header").getBoundingClientRect().bottom'))->toBeTrue();
+    expect($page->script('document.querySelector("#docs-top").getBoundingClientRect().top >= document.querySelector(".cruddy-docs-header").getBoundingClientRect().bottom'))->toBeTrue();
     $page->screenshot(filename: 'docs-centered-content');
     $page->click('[aria-label="Breadcrumb"] a')->assertPathIs('/')
         ->assertSee('Your models.')->assertNoJavaScriptErrors();
@@ -78,7 +78,7 @@ it('copies exact multiline code and keeps copy feedback local to its block', fun
 
     $page->click(':nth-child(1 of [data-docs-code]) [data-copy-code]')->assertSeeIn(':nth-child(1 of [data-docs-code]) [data-copy-label]', 'Copied');
 
-    expect($page->script('window.copiedCode'))->toBe("composer config repositories.sirius-builder path ../sirius-laravel-builder\ncomposer require sirius/ui\ncomposer require --dev sirius/laravel-builder:@dev");
+    expect($page->script('window.copiedCode'))->toBe("composer config repositories.sirius-cruddy path ../sirius-cruddy\ncomposer require sirius/ui\ncomposer require --dev sirius/cruddy:@dev");
     $page->assertSeeIn(':nth-child(2 of [data-docs-code]) [data-copy-code]', 'Copy')->assertNoJavaScriptErrors();
 });
 
@@ -88,7 +88,7 @@ it('links to article sections and updates the in-page navigation after transitio
     expect($page->script('Array.from(document.querySelectorAll("[aria-label=\"On this page\"] a")).every(link => document.getElementById(link.hash.slice(1)))'))->toBeTrue();
     $page->click('[aria-label="On this page"] a[href="#publish-configuration"]');
     expect($page->script('location.hash'))->toBe('#publish-configuration');
-    expect($page->script('document.querySelector("#publish-configuration").getBoundingClientRect().top >= document.querySelector(".builder-docs-header").getBoundingClientRect().bottom'))->toBeTrue();
+    expect($page->script('document.querySelector("#publish-configuration").getBoundingClientRect().top >= document.querySelector(".cruddy-docs-header").getBoundingClientRect().bottom'))->toBeTrue();
 
     $page->click('aside a[href$="/getting-started/architecture"]')->assertSeeIn('[aria-label="On this page"]', 'Executable boundaries')
         ->assertNotPresent('[aria-label="On this page"] a[href="#publish-configuration"]');
@@ -118,7 +118,7 @@ it('navigates without reloading and restores controls through browser history', 
     expect($page->script('window.navigationMarker'))->toBe('same-document');
     $page->click('[data-copy-code]')->assertSeeIn('[data-copy-label]', 'Copied');
     expect($page->script('window.copyCalls'))->toBe(2);
-    $page->click('aside a[aria-label="Sirius Builder for Laravel home"]')->assertPathIs('/')->assertSee('Your models.');
+    $page->click('aside a[aria-label="Sirius Cruddy home"]')->assertPathIs('/')->assertSee('Your models.');
     expect($page->script('window.navigationMarker'))->toBe('same-document');
     $page->assertNoJavaScriptErrors();
 });
@@ -138,7 +138,7 @@ it('selects code for manual copying when clipboard access is unavailable', funct
 it('switches between package and documentation changes after Livewire navigation', function (): void {
     $page = visit('/getting-started/introduction')->resize(1440, 900);
     $page->click('aside a[href$="/getting-started/ai-agent-skill"]')
-        ->assertSee('sirius-builder:skills:install')
+        ->assertSee('sirius-cruddy:skills:install')
         ->click('aside a[href$="/getting-started/changelog"]')
         ->assertPathIs('/getting-started/changelog')
         ->assertVisible('[data-changelog="package"] h3')
@@ -146,7 +146,7 @@ it('switches between package and documentation changes after Livewire navigation
         ->click('[role="tab"]:has-text("Documentation")')
         ->assertVisible('[data-changelog="documentation"] h3')
         ->assertNotPresent('[data-changelog="package"]:visible')
-        ->click('[role="tab"]:has-text("Builder package")')
+        ->click('[role="tab"]:has-text("Cruddy package")')
         ->assertVisible('[data-changelog="package"]')
         ->assertNoJavaScriptErrors();
 });

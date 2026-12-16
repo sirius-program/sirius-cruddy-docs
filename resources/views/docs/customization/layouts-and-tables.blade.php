@@ -30,7 +30,7 @@
     <p>Select several eligible books to open the bulk menu. Confirm Delete, Restore or Permanent Delete as available. A completed row action removes that book from the current selection. Permanent deletion cannot be undone.</p>
 
     <h2 id="translate" tabindex="-1">Translate the interface</h2>
-    <p>Edit <code>lang/en/sirius-crud.php</code> or add a translation group such as <code>lang/id/sirius-crud.php</code>. Builder preserves existing translations. Add custom field labels and singular and plural resource names to <code>lang/id.json</code>.</p>
+    <p>Edit <code>lang/en/sirius-crud.php</code> or add a translation group such as <code>lang/id/sirius-crud.php</code>. The package preserves existing translations. Add custom field labels and singular and plural resource names to <code>lang/id.json</code>.</p>
     @php
         $example = <<<'EXAMPLE'
             {"book":"buku","books":"buku","Title":"Judul"}

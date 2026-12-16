@@ -14,7 +14,7 @@
 
     <h2 id="choose" tabindex="-1">Choose the inputs</h2>
     <p>For each column, decide whether to include it. Set the label, field type and control. Review the shared rules and any differences between Create and Update. See <x-sirius::link :href="route('generation.fields')" wire:navigate>Fields and validation</x-sirius::link> for examples.</p>
-    <div class="builder-guide-table">
+    <div class="cruddy-guide-table">
         <table>
             <thead><tr><th>Layout</th><th>Index and detail</th><th>Create and Edit</th></tr></thead>
             <tbody>

@@ -10,7 +10,7 @@
 
     <h2 id="setup" tabindex="-1">Prepare the suite</h2>
     <p>Use a disposable test database on every connection your resource uses. Apply migrations, load the generated routes and bind your Laravel test case to the test directories in <code>tests/Pest.php</code>.</p>
-    <p>The default namespace is <code>Crud</code>. Change <code>sirius-builder.tests.namespace</code> before generation to use a different folder. Nested resource names add a matching subdirectory.</p>
+    <p>The default namespace is <code>Crud</code>. Change <code>sirius-cruddy.tests.namespace</code> before generation to use a different folder. Nested resource names add a matching subdirectory.</p>
 
     <h2 id="fixtures" tabindex="-1">Adapt the fixtures</h2>
     <p>In <code>beforeEach</code>, tailor <code>crudInput</code> to your validation rules and permitted related records. Update <code>crudFixture</code> for tenant context, required attributes and relationships. The fixture uses the model factory when available and falls back to sample attributes when it is missing.</p>

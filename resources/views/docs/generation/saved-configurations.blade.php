@@ -23,7 +23,7 @@
     <p>Run the preview first. Apply the second command only after reviewing the plan. Without <code>--no-interaction</code> the import asks for confirmation.</p>
 
     <h2 id="changes" tabindex="-1">Handle drift and conflicts</h2>
-    <p>The fingerprint covers schema metadata and relevant model and Builder settings. When it changes, inspect the model again and export a fresh plan. Editing the fingerprint hides the difference you need to review.</p>
+    <p>The fingerprint covers schema metadata and relevant model and this package settings. When it changes, inspect the model again and export a fresh plan. Editing the fingerprint hides the difference you need to review.</p>
     <p>Each differing output file needs explicit approval. After reviewing the diff, pass one exact path per conflict. Remove the option when the file no longer conflicts.</p>
     <x-docs-code language="Shell" source="php artisan make:crud --import=crud/book.json --no-interaction --overwrite=app/Actions/Book/CreateAction.php" />
 

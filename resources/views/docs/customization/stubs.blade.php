@@ -5,14 +5,14 @@
         'preview' => 'Preview the result',
     ]"
 >
-    <x-header section="Customization" title="Publish stubs" lead="Change what Builder generates for future resources in this application." />
+    <x-header section="Customization" title="Publish stubs" lead="Change what Cruddy generates for future resources in this application." />
 
     <h2 id="publish" tabindex="-1">Publish templates</h2>
-    <x-docs-code language="Shell" source="php artisan vendor:publish --tag=sirius-builder-stubs" />
-    <p>Edit the matching template under <code>stubs/sirius-builder</code>. Configure another directory through <code>sirius-builder.paths.stubs</code>. Publishing fills in missing files. Using <code>--force</code> replaces local edits.</p>
+    <x-docs-code language="Shell" source="php artisan vendor:publish --tag=sirius-cruddy-stubs" />
+    <p>Edit the matching template under <code>stubs/sirius-cruddy</code>. Configure another directory through <code>sirius-cruddy.paths.stubs</code>. Publishing fills in missing files. Using <code>--force</code> replaces local edits.</p>
 
     <h2 id="example" tabindex="-1">Wrap a generated view</h2>
-    <p>In <code>view.stub</code>, keep the content placeholder so Builder can insert the generated markup.</p>
+    <p>In <code>view.stub</code>, keep the content placeholder so the package can insert the generated markup.</p>
     @php
         $example = <<<'EXAMPLE'
             <article class="resource-page">

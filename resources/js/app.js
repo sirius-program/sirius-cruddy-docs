@@ -2,7 +2,7 @@ import '../../vendor/sirius/ui/dist/sirius.js';
 
 const media = window.matchMedia('(prefers-color-scheme: dark)');
 let selected = null;
-try { selected = localStorage.getItem('sirius-builder-theme'); } catch {}
+try { selected = localStorage.getItem('sirius-cruddy-theme'); } catch {}
 function applyTheme(dark) {
     document.documentElement.classList.toggle('dark', dark);
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
@@ -18,7 +18,7 @@ document.addEventListener('click', event => {
     if (!(event.target instanceof Element) || !event.target.closest('[data-theme-toggle]')) return;
     const dark = !document.documentElement.classList.contains('dark');
     selected = dark ? 'dark' : 'light';
-    try { localStorage.setItem('sirius-builder-theme', selected); } catch {}
+    try { localStorage.setItem('sirius-cruddy-theme', selected); } catch {}
     applyTheme(dark);
 });
 media.addEventListener('change', event => {

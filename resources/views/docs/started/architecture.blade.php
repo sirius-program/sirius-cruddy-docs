@@ -12,7 +12,7 @@
         lead="Clear responsibilities in every layer."
     />
 
-    <p class="lead">Builder writes ordinary Laravel files into your application. You can deploy them without installing the generator in production.</p>
+    <p class="lead">Cruddy writes ordinary Laravel files into your application. You can deploy them without installing the generator in production.</p>
 
     <h2 id="the-package" tabindex="-1">The package</h2>
     <dl class="architecture-list">
@@ -34,7 +34,7 @@
 
     <h2 id="development-checks" tabindex="-1">Development checks</h2>
     @include('partials.code.test')
-    <p>Run this command from the Builder checkout to check formatting, static analysis and Pest tests. In a consuming application, run the <x-sirius::link :href="route('verification.testing')" wire:navigate>generated Pest tests</x-sirius::link> against an isolated test database.</p>
+    <p>Run this command from the Cruddy checkout to check formatting, static analysis and Pest tests. In a consuming application, run the <x-sirius::link :href="route('verification.testing')" wire:navigate>generated Pest tests</x-sirius::link> against an isolated test database.</p>
 
     <div class="doc-next">
         <x-sirius::link :href="route('started.installation')" wire:navigate>← Installation</x-sirius::link>

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4bbe45408eb6007b2782770c9727b84b",
+    "content-hash": "e0b4d9bb09e366105e32c7419f2705a3",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -3795,12 +3795,12 @@
             "time": "2026-11-14T23:23:20+00:00"
         },
         {
-            "name": "sirius/laravel-builder",
+            "name": "sirius/cruddy",
             "version": "dev-master",
             "dist": {
                 "type": "path",
-                "url": "../sirius-laravel-builder",
-                "reference": "8be87faaf0ef7fb64aad05a42588ba78881433bd"
+                "url": "../sirius-cruddy",
+                "reference": "82f46cd9cc5c98f8edb2f3e3cf06b09c7158bce6"
             },
             "require": {
                 "ezyang/htmlpurifier": "^4.18",
@@ -3826,13 +3826,13 @@
             "extra": {
                 "laravel": {
                     "providers": [
-                        "Sirius\\LaravelBuilder\\SiriusLaravelBuilderServiceProvider"
+                        "Sirius\\Cruddy\\SiriusCruddyServiceProvider"
                     ]
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "Sirius\\LaravelBuilder\\": "src/"
+                    "Sirius\\Cruddy\\": "src/"
                 }
             },
             "autoload-dev": {
@@ -3928,8 +3928,8 @@
                     "role": "Contributor"
                 }
             ],
-            "description": "Action-based Livewire CRUD scaffolding for Laravel using Sirius UI.",
-            "homepage": "https://github.com/sirius-program/sirius-laravel-builder",
+            "description": "Sirius Cruddy generates action-based Livewire CRUD resources for Laravel using Sirius UI.",
+            "homepage": "https://github.com/sirius-program/sirius-cruddy",
             "keywords": [
                 "blade",
                 "components",
@@ -3938,11 +3938,12 @@
                 "tailwindcss"
             ],
             "support": {
-                "docs": "https://github.com/sirius-program/sirius-laravel-builder-docs#readme",
-                "issues": "https://github.com/sirius-program/sirius-laravel-builder/issues",
-                "source": "https://github.com/sirius-program/sirius-laravel-builder"
+                "docs": "https://github.com/sirius-program/sirius-cruddy-docs",
+                "issues": "https://github.com/sirius-program/sirius-cruddy/issues",
+                "source": "https://github.com/sirius-program/sirius-cruddy"
             },
             "transport-options": {
+                "symlink": true,
                 "relative": true
             }
         },
@@ -12625,7 +12626,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "sirius/laravel-builder": 20
+        "sirius/cruddy": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

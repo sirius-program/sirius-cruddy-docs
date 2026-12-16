@@ -1,6 +1,6 @@
 @props(['language' => 'Shell', 'source'])
-<div class="builder-docs-code" data-docs-code>
-    <div class="builder-docs-code-header">
+<div class="cruddy-docs-code" data-docs-code>
+    <div class="cruddy-docs-code-header">
         <span>{{ $language }}</span>
         <x-sirius::button variant="ghost" size="sm" data-copy-code disabled aria-label="Copy code"><span data-copy-label>Copy</span></x-sirius::button>
         <span class="sr-only" role="status" data-copy-status></span>

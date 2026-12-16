@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Tests\Fixtures;
 
 use Livewire\Component;
-use Sirius\LaravelBuilder\Definitions\ColumnDefinition;
-use Sirius\LaravelBuilder\Definitions\EnumDefinition;
-use Sirius\LaravelBuilder\Definitions\FieldType;
-use Sirius\LaravelBuilder\Definitions\TableDefinition;
-use Sirius\LaravelBuilder\Generators\FieldRenderer;
-use Sirius\LaravelBuilder\Inference\FieldPlanner;
+use Sirius\Cruddy\Definitions\ColumnDefinition;
+use Sirius\Cruddy\Definitions\EnumDefinition;
+use Sirius\Cruddy\Definitions\FieldType;
+use Sirius\Cruddy\Definitions\TableDefinition;
+use Sirius\Cruddy\Generators\FieldRenderer;
+use Sirius\Cruddy\Inference\FieldPlanner;
 
 final class StubForm extends Component
 {

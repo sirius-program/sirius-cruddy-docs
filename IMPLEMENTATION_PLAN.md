@@ -1,9 +1,9 @@
-# Sirius Builder for Laravel — Phased Implementation Plan
+# Sirius Cruddy — Phased Implementation Plan
 
 ## Development-only generator and production acceptance
 
-- Install Builder with `composer require --dev sirius/laravel-builder`. Require Sirius UI in production, HTML Purifier for rich text, and Diglactic for active breadcrumb routes. Check production dependencies before writing and show the relevant Composer commands.
-- Generate one application-owned display trait with all display formatters and pass each resource's fields explicitly. Generate only the write-side validation/conversion methods needed by reviewed fields. Generated PHP, Blade, and routes must run without Builder classes, configuration, or translation namespaces.
+- Install Cruddy with `composer require --dev sirius/cruddy`. Require Sirius UI in production, HTML Purifier for rich text, and Diglactic for active breadcrumb routes. Check production dependencies before writing and show the relevant Composer commands.
+- Generate one application-owned display trait with all display formatters and pass each resource's fields explicitly. Generate only the write-side validation/conversion methods needed by reviewed fields. Generated PHP, Blade, and routes must run without Cruddy classes, configuration, or translation namespaces.
 - Add `lang/en/sirius-crud.php` on first generation. Share it across resources and preserve application edits.
 - Verify fresh generation followed by `composer install --no-dev` and a fresh PHP process. Cover listing, details, translations, validation, rich-text sanitization, and mutations. Apply this boundary to all remaining phases. Existing generated resources are outside the release scope.
 
@@ -22,8 +22,8 @@ Build a Laravel package that provides `php artisan make:crud`. It discovers exis
 
 | Project | Responsibility |
 | --- | --- |
-| `D:\Projects\sirius-laravel-builder` | Composer package, generators, publishable stubs, package tests, generated-application fixtures |
-| `D:\Projects\sirius-laravel-builder-docs` | English implementation plan, public package-introduction homepage, English documentation, Sirius UI theme, anonymous isolated working demonstrations |
+| `D:\Projects\sirius-cruddy` | Composer package, generators, publishable stubs, package tests, generated-application fixtures |
+| `D:\Projects\sirius-cruddy-docs` | English implementation plan, public package-introduction homepage, English documentation, Sirius UI theme, anonymous isolated working demonstrations |
 | `D:\Projects\sirius-ui` | Read-only local reference for the upstream UI dependency; changes are outside this plan |
 
 Upstream UI: <https://github.com/sirius-program/sirius-ui>.
@@ -83,7 +83,9 @@ During implementation, add these durable rules to the package's `AGENTS.md` and 
 
 ### Package boundaries
 
-Use the proposed Composer identity `sirius/laravel-builder` and namespace `Sirius\LaravelBuilder`, subject to confirming package-name availability during setup.
+Sirius Cruddy uses the Composer name `sirius/cruddy` and the PHP namespace `Sirius\Cruddy`. Consumer applications install it in `require-dev`. The Docs application installs it in `require` to read the packaged `CHANGELOG.md` in production.
+
+Use `make:crud` for generation, `sirius-cruddy:inspect` for schema inspection and `sirius-cruddy:skills:install` for the `sirius-cruddy-development` skill. The package reads `config/sirius-cruddy.php` and template overrides in `stubs/sirius-cruddy`. Generated application translations continue to use `sirius-crud`.
 
 | Area | Responsibility | Boundary |
 | --- | --- | --- |
@@ -217,7 +219,7 @@ Action authorization is enforced even outside Livewire. Hidden buttons and selec
 
 ### File-writing and stub contract
 
-- Publish stubs with a dedicated tag, proposed as `sirius-builder-stubs`, to `stubs/sirius-builder` in the consuming app.
+- Publish stubs with the `sirius-cruddy-stubs` tag, to `stubs/sirius-cruddy` in the consuming app.
 - Resolve each template from the app override first, then the package default. Publishing without explicit force must preserve customization.
 - Document template placeholders, supported contexts, versioning, and upgrade comparison; avoid unstable internal implementation objects in the public stub contract.
 - Review all target paths and conflicts. Stop on collisions by default; allow explicit per-file overwrite selection. Include policy/test/stub-related output in review.
@@ -281,7 +283,7 @@ Acceptance: architecture tests execute against real representative classes, fail
 - [x] Remove documentation-app authentication: login, registration, logout, password reset, email verification, two-factor authentication, and account/profile/password settings screens and routes, where present.
 - [x] Remove login/register/account links and authentication middleware or redirects from public documentation routes. Keep theme preferences available without an account.
 - [x] Audit authentication-specific providers, configuration, frontend code, and dependencies such as Fortify; remove unused integration after confirming it is no longer referenced. Do not change the generated application's authentication/policy defaults.
-- [x] Build a public homepage at `/` introducing Sirius Builder for Laravel: package purpose, supported stack, action-based CRUD output, the `php artisan make:crud` workflow, page/dialog layout options, and links to Getting Started, documentation, and the source repository.
+- [x] Build a public homepage at `/` introducing Sirius Cruddy: package purpose, supported stack, action-based CRUD output, the `php artisan make:crud` workflow, page/dialog layout options, and links to Getting Started, documentation, and the source repository.
 - [x] Clearly distinguish available functionality from planned features while development is incomplete; do not present the homepage as a completed release before the generator exists.
 - [x] Add feature tests for public homepage/docs access and removal of obsolete auth/account routes; update existing authentication tests to reflect the new requirements.
 - [x] Add browser checks for homepage navigation, responsive presentation, Sirius light/dark themes, and the absence of login/account controls or login redirects.
@@ -483,7 +485,7 @@ Acceptance: both layouts support all selected operations without stale state, du
 
 - [x] Test filter mappings, optional and reversed bounds, all three boolean and deletion states, combined search/filter queries, pagination and row numbering. Verify visibility and tenant boundaries on SQLite, MySQL, MariaDB and PostgreSQL.
 - [x] Test bulk actions against real scoped rows, including forged IDs, cross-page selections, mixed states, stale data and a veto on a later row that rolls back an earlier write. Browser-test both layouts, cancellation, failures, successful feedback and a single table refresh.
-- [x] Verify generated resources work after a production install without Builder. Update English usage docs, READMEs and the evidence log. Run the Composer gates in each changed project, the relevant browser suite, asset build and deployment fixture.
+- [x] Verify generated resources work after a production install without Cruddy. Update English usage docs, READMEs and the evidence log. Run the Composer gates in each changed project, the relevant browser suite, asset build and deployment fixture.
 
 ### Phase 12 — Saved configurations and noninteractive generation
 
@@ -549,13 +551,13 @@ Acceptance: release artifacts install cleanly, the documented matrix is backed b
 
 ### Phase 16 — AI agent skills and automated CRUD generation
 
-- [x] Ship the Sirius Laravel Builder development skill and eight offline references for Codex, Claude Code and Laravel Boost.
+- [x] Ship the Sirius Cruddy development skill and eight offline references for Codex, Claude Code and Laravel Boost.
 - [x] Support project-local installation, dry runs, hash-based upgrades, ownership checks and backups of confirmed replacements.
 - [x] Inspect the selected model without retrieving application rows. Reuse the import fingerprint, field inference and package defaults.
 - [x] Require agents to prepare missing models and tables, author their own v1 JSON, preview and apply through `make:crud --import --no-interaction`, then remove only their temporary file after success unless asked to keep it.
 - [x] Cover customizations outside the generated files, safe handling of existing resources, permissions, testing and troubleshooting.
 - [x] Test the inspection-to-import flow and installer. Add an English guide and cross-links.
-- [x] Verify the distributable ZIP, production boot without Builder and both project gates.
+- [x] Verify the distributable ZIP, production boot without Cruddy and both project gates.
 
 ## 6. Testing strategy
 
@@ -626,7 +628,7 @@ Planning-only verification belongs in a separate note below; it does not complet
 ### Planning-only verification — November 20, 2026
 
 - Created this English plan after the owner accepted the design recommendations. No application code, dependencies, or skills were changed or installed.
-- Ran `composer test` in `sirius-laravel-builder-docs`: passed. Pint passed; PHPStan reported zero errors; Pest passed 23 tests with 58 assertions.
+- Ran `composer test` in `sirius-cruddy-docs`: passed. Pint passed; PHPStan reported zero errors; Pest passed 23 tests with 58 assertions.
 - Did not run package tests: the package directory is empty and has no Composer test harness yet. Creating that harness belongs to Phase 0.
 - All implementation phases remain unstarted. Browser tests, cross-database tests, and generated-code checks are planned work, not checks completed during planning.
 
@@ -672,7 +674,7 @@ Planning-only verification belongs in a separate note below; it does not complet
 
 ### CSS formatting maintenance — November 21, 2026
 
-- The Builder package currently has no authored CSS. Reformatted the docs application's authored `resources/css/app.css`: multiline blocks/declarations, four-space indentation, one blank line between rules, and descriptive English section comments. Vendor and generated assets were excluded.
+- The Cruddy package currently has no authored CSS. Reformatted the docs application's authored `resources/css/app.css`: multiline blocks/declarations, four-space indentation, one blank line between rules, and descriptive English section comments. Vendor and generated assets were excluded.
 - Added durable CSS rules to both projects' `AGENTS.md` and the committed docs `CSS_STYLE.md`, linked from the docs README.
 - PostCSS parsing verified unchanged selectors, declaration values/order, and rule order. Checked all 180 rules for multiline formatting, spacing, indentation, and absence of tabs. The compiled CSS asset hash remained unchanged after rebuilding.
 - Package `composer test` passed on PHP 8.3: 45 tests / 95 assertions. Docs `composer test` passed: 29 tests / 48 assertions. Pint, PHPStan, and Rector passed in both projects. Docs browser checks passed: 9 tests / 68 assertions. Asset build and diff checks passed; existing non-fatal build warnings remain.
@@ -759,7 +761,7 @@ Planning-only verification belongs in a separate note below; it does not complet
 
 ### Phase 6 — Publishable templates and Sirius controls
 
-- Shipped six overridable templates with the sirius-builder-stubs tag. Each override resolves independently. Publication, repeat publication, literal user input, placeholder validation, and PHP syntax checks are covered in isolated application tests. See [the stub guide](STUBS.md).
+- Shipped six overridable templates with the sirius-cruddy-stubs tag. Each override resolves independently. Publication, repeat publication, literal user input, placeholder validation, and PHP syntax checks are covered in isolated application tests. See [the stub guide](STUBS.md).
 - The Livewire browser fixture mounted all supported field types and the password confirmation. It exercised validation feedback, canonical decimal submission, reset, and a second submission. Email and URL use the supported Sirius text input with matching inputmode.
 - The architecture prerequisite passed (5 tests, 64 assertions). On native Windows the PHP 8.3 SQLite package gate passed (233 tests, 691 assertions, one rich-terminal test skipped). The docs gate passed (29 tests, 36 assertions), assets built successfully, and both affected Chromium tests passed (23 assertions). The unrelated legacy browser suite was not rerun during this phase.
 
@@ -800,9 +802,9 @@ Planning-only verification belongs in a separate note below; it does not complet
 - Added publishable CRUD messages and application JSON label translations. Generated-code tests switched locale after generation and loaded overrides from published language paths. Covered custom route parameters, model binding, and separate resource and model names.
 - The full Composer gate passed on SQLite, MySQL, MariaDB and PostgreSQL (262 tests and 987 assertions on each, plus the selected-engine schema suite). One native Windows terminal test was skipped. The docs Composer gate passed with 29 tests and 36 assertions. The production asset build and three Chromium scenarios passed (45 browser assertions).
 
-### Phase 9 revision — Production without Builder (November 30, 2026)
+### Phase 9 revision — Production without Cruddy (November 30, 2026)
 
-- The fixture generated a Product resource through the wizard, ran Composer's production install, and started a fresh Laravel process. It verified Builder and its command were absent, rendered the Index and detail routes, rejected invalid input, sanitized rich text, resolved the application translation, and executed Create, Update, Delete, Restore and Permanent Delete.
+- The fixture generated a Product resource through the wizard, ran Composer's production install, and started a fresh Laravel process. It verified Cruddy and its command were absent, rendered the Index and detail routes, rejected invalid input, sanitized rich text, resolved the application translation, and executed Create, Update, Delete, Restore and Permanent Delete.
 - The full package gate passed on SQLite, MySQL, MariaDB and PostgreSQL on native Windows, including each engine's schema tests. Each main suite passed 262 tests; one interactive terminal test was skipped. Feature tests also exercised missing production dependencies and preservation of edited application translations.
 - The docs Composer gate passed with 29 tests and 36 assertions. The production asset build passed, and all 14 Chromium scenarios passed with 127 assertions using the current documentation routes and installation commands.
 
@@ -810,8 +812,8 @@ Planning-only verification belongs in a separate note below; it does not complet
 
 - [x] Generate `app/Traits/DisplaysFields.php` on first use from the complete, directly copyable `displays-fields.stub`. Use the same trait across tables and both detail layouts.
 - [x] Skip an existing application trait and show the single-stub publish command, configured stub path, and manual copy instructions in the review warnings.
-- [x] Publish the display stub independently with `sirius-builder-display-stub` and as part of `sirius-builder-stubs`. Keep write-side conversion stubs separate.
-- Verification: the package suite passed 263 tests (one Windows terminal skip), and the docs suite passed 29. The deployment fixture generated a text-only resource followed by a rich-text resource and ran CRUD after removing Builder. Chromium reached the detail view in both layouts; the dialog scenario subsequently failed its separate assertion that a vetoed Delete displays an error.
+- [x] Publish the display stub independently with `sirius-cruddy-display-stub` and as part of `sirius-cruddy-stubs`. Keep write-side conversion stubs separate.
+- Verification: the package suite passed 263 tests (one Windows terminal skip), and the docs suite passed 29. The deployment fixture generated a text-only resource followed by a rich-text resource and ran CRUD after removing Cruddy. Chromium reached the detail view in both layouts; the dialog scenario subsequently failed its separate assertion that a vetoed Delete displays an error.
 
 ### Phase 10 — Create and Edit forms (November 30, 2026)
 
@@ -826,7 +828,7 @@ Planning-only verification belongs in a separate note below; it does not complet
 - Both layouts use the application's DefaultTableColumns and DefaultTableFilters traits. The YesNo and Operation enums provide translated choices, visuals and bulk feedback. Shared stubs are publishable. Regeneration tests preserve local changes and verify review notices.
 - The Sirius dropdown uses menu items. Livewire teleports confirmation alerts outside the closing dropdown. Is Trashed? appears immediately above Reset filters. Browser tests checked mixed and cross-page selection, search and filter resets, cancellation, failed writes, restored colors and one rendered table response after success.
 - BulkAction passes all selected keys to the selected action. A two-model Delete test measured one SELECT for the locked rows. The same transaction runs each model's policy and Eloquent mutation. Tests covered invalid keys, a changed deletion state, missing rows, global scopes and a later model veto.
-- PHP 8.3 package gates passed on SQLite, MySQL, MariaDB and PostgreSQL with 265 passing tests, 1,166 assertions and one skipped test per run. Schema checks passed on all four engines. The production fixture exercised bulk permanent deletion after removing Builder. The docs gate passed 29 tests with 36 assertions. The asset build and all 14 browser scenarios passed with 297 assertions.
+- PHP 8.3 package gates passed on SQLite, MySQL, MariaDB and PostgreSQL with 265 passing tests, 1,166 assertions and one skipped test per run. Schema checks passed on all four engines. The production fixture exercised bulk permanent deletion after removing Cruddy. The docs gate passed 29 tests with 36 assertions. The asset build and all 14 browser scenarios passed with 297 assertions.
 - See [table filters and bulk actions](LISTING.md#filters-and-bulk-actions) and [shared stubs](STUBS.md).
 
 ### Phase 12 — Saved configurations and noninteractive generation (December 11, 2026)
@@ -840,8 +842,8 @@ Planning-only verification belongs in a separate note below; it does not complet
 
 - The wizard generates independent Pest examples for reads, selected actions, Livewire forms, authorization, applicable validation, locked edit keys, and single and bulk mutations. Optional browser suites cover the selected layout. The review identifies browser setup and fixture customization needs.
 - Four disposable reference resources exercised both layouts, a write-operation subset, a nested namespace, a custom primary key and connection, a real factory, an enum cast, a remote select, a scaffold policy, password handling and soft deletes. Fresh Pest processes executed the generated source. The SQLite CI job now runs the generated feature suites.
-- On Windows, the PHP 8.3 Builder gate passed 284 tests with 1,350 assertions. The native rich keyboard prompt test was skipped. Generated feature suites passed 89 tests with 124 assertions. Generated Chromium suites passed 30 tests with 102 assertions using the docs browser runner. The production deployment fixture passed after removing development dependencies.
-- The docs gate passed 29 tests with 36 assertions. All 14 docs browser scenarios passed with 297 assertions after updating the bulk-delete assertion to the operation-specific success text. The docs asset build passed with warnings about optional font optimization and chunk size. Builder's Rector check reported the existing deprecated earlyReturn preset.
+- On Windows, the PHP 8.3 Cruddy gate passed 284 tests with 1,350 assertions. The native rich keyboard prompt test was skipped. Generated feature suites passed 89 tests with 124 assertions. Generated Chromium suites passed 30 tests with 102 assertions using the docs browser runner. The production deployment fixture passed after removing development dependencies.
+- The docs gate passed 29 tests with 36 assertions. All 14 docs browser scenarios passed with 297 assertions after updating the bulk-delete assertion to the operation-specific success text. The docs asset build passed with warnings about optional font optimization and chunk size. Cruddy's Rector check reported the existing deprecated earlyReturn preset.
 - See [generated tests and fixture customization](GENERATED_TESTS.md).
 
 ### Phase 14 — Documentation and working demonstrations (December 11, 2026)
@@ -849,30 +851,37 @@ Planning-only verification belongs in a separate note below; it does not complet
 - Published 13 English guides through the documentation navigation, including the [quick start](QUICK_START.md) and [troubleshooting](TROUBLESHOOTING.md). The homepage links to both working layouts.
 - The Pages and Dialogs demos share a session-scoped library, guest policy and transactional actions. Both support enum and remote shelf selection, validation, soft deletion, restoration and permanent deletion. A CSRF-protected reset restores only the current session's sample books.
 - Feature tests exercised forged keys, mixed-session bulk selections, reset isolation and invalid input. Chromium completed both CRUD journeys, including mobile layout and theme switching.
-- On Windows, the Builder SQLite gate passed 284 tests with 1,350 assertions and one platform-specific skip. The docs gate passed 34 tests with 99 assertions. All 16 docs browser scenarios passed with 337 assertions. The production asset build passed with a JavaScript chunk-size warning.
+- On Windows, the Cruddy SQLite gate passed 284 tests with 1,350 assertions and one platform-specific skip. The docs gate passed 34 tests with 99 assertions. All 16 docs browser scenarios passed with 337 assertions. The production asset build passed with a JavaScript chunk-size warning.
 
 ### Phase 15 — Compatibility verification and release readiness (December 11, 2026)
 
 - Verified Laravel 12.77.0 and 13.46.0 with Livewire 4.4.12 and Sirius UI 0.1.2 on PHP 8.3.35, 8.4.28 and 8.5.13. Both lowest installable runtime combinations used Livewire 4.4.8 on PHP 8.3 and passed. Exact historical pins were rejected by Composer's security policy. See [compatibility and release checklist](RELEASE.md) for resolution details and Windows-specific tooling notes.
 - The full PHP 8.3 database gate passed separately on SQLite, MySQL, MariaDB and PostgreSQL (284 passed, one native-platform skip and 1,362 assertions each). The additional schema suites passed respectively 1/19, 3/24, 3/24 and 3/27 tests/assertions. PHP 8.5 reported three upstream Pest architecture deprecations.
-- Generated feature tests passed 89/124 and generated browser tests passed 30/102. The offline production fixture and the clean Composer ZIP install both passed. The latter exercised the default wizard, published overrides, skill installation and preservation, generated PHP syntax, production caches and CRUD after removing Builder.
+- Generated feature tests passed 89/124 and generated browser tests passed 30/102. The offline production fixture and the clean Composer ZIP install both passed. The latter exercised the default wizard, published overrides, skill installation and preservation, generated PHP syntax, production caches and CRUD after removing Cruddy.
 - Composer validation and the patched local dependency audit passed. The docs gate passed 34/101, all 16 docs browser scenarios passed with 337 assertions and the production build succeeded with optional font optimization and chunk-size warnings. The updated GitHub Actions workflow was parsed locally. A hosted run and publication are maintainer release steps.
 
 ### Shared Livewire actions follow-up (2026-12-14)
 
 - Generated operation traits are application-owned and selectable. Verified dialog and page method visibility, independent keys for a resource named Detail, reuse warnings and a resource-specific computed details override with a protected alias.
-- On Windows, the PHP 8.3 Builder gate passed 284 tests with 1,514 assertions. One native prompt test skipped because Windows uses the fallback. Generated feature and browser suites passed 89/124 and 30/102. Production deployment and ZIP release fixtures passed after removal of Builder.
+- On Windows, the PHP 8.3 Cruddy gate passed 284 tests with 1,514 assertions. One native prompt test skipped because Windows uses the fallback. Generated feature and browser suites passed 89/124 and 30/102. Production deployment and ZIP release fixtures passed after removal of Cruddy.
 - The docs asset build completed with optional font optimization and chunk-size warnings. The PHP 8.5 docs gate passed 34/101 and the docs browser suite passed 16/337.
 
 ### Trait configuration contracts (2026-12-15)
 
 - PHP rejected an isolated concrete table missing bulkView(). Generated forms inherited empty confirmation and create-default arrays or supplied a password mapping as needed. The architecture check rejects implicit host constants. Editor diagnostics were not tested directly.
-- Builder passed 285 tests with 1,559 assertions on PHP 8.3. The native prompt test skipped on Windows. Generated feature and browser suites passed 89/124 and 30/102. Deployment and release fixtures verified production CRUD without Builder.
+- Cruddy passed 285 tests with 1,559 assertions on PHP 8.3. The native prompt test skipped on Windows. Generated feature and browser suites passed 89/124 and 30/102. Deployment and release fixtures verified production CRUD without Cruddy.
 - Documentation assets built with optional font optimization and chunk-size warnings.
 
 ### Phase 16 — AI agent skills and automated CRUD generation (2026-12-15)
 
 - Validated the skill with the skill-creator validator. Verified discovery through the installed Laravel Boost SkillComposer in the docs app without changing agent settings. A separate agent simulated a Product request from the offline references. This did not exercise automatic routing in a live editor.
-- Exercised standalone Codex and Claude Code installation, preview, upgrades, customization protection, backups and conflict detection. The ZIP fixture installed both bundles and used inspection to assemble a temporary JSON file, preview, import, verify and clean up. Production cache and CRUD passed after removing Builder. The local deployment fixture also passed.
-- On Windows with PHP 8.3 and SQLite, Builder passed 290 tests with 1,633 assertions. One native prompt test skipped for the Windows fallback. Generated feature tests passed 89/124 and browser tests passed 30/102.
+- Exercised standalone Codex and Claude Code installation, preview, upgrades, customization protection, backups and conflict detection. The ZIP fixture installed both bundles and used inspection to assemble a temporary JSON file, preview, import, verify and clean up. Production cache and CRUD passed after removing Cruddy. The local deployment fixture also passed.
+- On Windows with PHP 8.3 and SQLite, Cruddy passed 290 tests with 1,633 assertions. One native prompt test skipped for the Windows fallback. Generated feature tests passed 89/124 and browser tests passed 30/102.
 - On PHP 8.5 the docs gate passed 31/100 and the browser suite passed 15/373. The docs build succeeded with optional font optimization and chunk-size warnings. External database combinations were not rerun for this phase.
+
+### Sirius Cruddy rename (December 16, 2026)
+
+- Updated package discovery, commands, published paths, the bundled AI skill, generated route metadata, fixtures and documentation. The local project directories and the owner-managed test database settings remain unchanged.
+- On Windows with PHP 8.3 and SQLite, the package passed 290 tests with 1,633 assertions. One native terminal test skipped on Windows. The generated resource suites passed 89 feature tests on PHP 8.3 and 30 browser tests on PHP 8.5.
+- The local release ZIP passed publication, generation, production cache and CRUD checks after Composer removed the development dependency. No package was published.
+- Docs passed 35 tests with 302 assertions and 16 browser tests with 381 assertions on PHP 8.5. The asset build succeeded. The external database matrix was not rerun.

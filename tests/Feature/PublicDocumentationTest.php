@@ -12,7 +12,7 @@ test('documentation pages are public and render Sirius UI', function (string $pa
         ->assertOk()
         ->assertSee($lead);
 })->with([
-    ['/getting-started/introduction', 'Get to know the core concepts behind Sirius Builder.'],
+    ['/getting-started/introduction', 'Get to know the core concepts behind Sirius Cruddy.'],
     ['/getting-started/installation', 'Prepare a Laravel application for Livewire CRUD generation.'],
     ['/getting-started/architecture', 'Clear responsibilities in every layer.'],
 ]);
@@ -65,13 +65,13 @@ it('displays the full project license', function (): void {
 
 it('renders the installed package and documentation changelogs in separate tabs offline', function (): void {
     Http::preventStrayRequests();
-    expect(InstalledVersions::isInstalled('sirius/laravel-builder', false))->toBeTrue();
-    $package = InstalledVersions::getInstallPath('sirius/laravel-builder');
+    expect(InstalledVersions::isInstalled('sirius/cruddy', false))->toBeTrue();
+    $package = InstalledVersions::getInstallPath('sirius/cruddy');
     $files = File::partialMock();
-    $files->shouldReceive('get')->with($package . '/CHANGELOG.md')->andReturn("# Changelog\n\n## Builder changes\n\n- **Updated**\n\n<script>alert(1)</script>");
+    $files->shouldReceive('get')->with($package . '/CHANGELOG.md')->andReturn("# Changelog\n\n## Cruddy changes\n\n- **Updated**\n\n<script>alert(1)</script>");
     $files->shouldReceive('get')->with(base_path('CHANGELOG.md'))->andReturn("# Changelog\n\n## Guide changes");
     $this->get(route('started.changelog'))->assertOk()->assertSeeInOrder([
-        'data-changelog="package"', '<h3>Builder changes</h3>', '<strong>Updated</strong>',
+        'data-changelog="package"', '<h3>Cruddy changes</h3>', '<strong>Updated</strong>',
         'data-changelog="documentation"', '<h3>Guide changes</h3>',
     ], false)->assertDontSee('<script>alert(1)</script>', false);
     Http::assertNothingSent();
@@ -79,7 +79,7 @@ it('renders the installed package and documentation changelogs in separate tabs 
 
 it('keeps the documentation changelog available offline when the package file is missing', function (): void {
     Http::preventStrayRequests();
-    $package = InstalledVersions::getInstallPath('sirius/laravel-builder');
+    $package = InstalledVersions::getInstallPath('sirius/cruddy');
     $files = File::partialMock();
     $files->shouldReceive('isFile')->with($package . '/CHANGELOG.md')->andReturnFalse();
 

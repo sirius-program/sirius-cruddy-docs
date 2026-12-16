@@ -12,9 +12,9 @@ use League\CommonMark\Extension\NormalizeHeadings\NormalizeHeadingsExtension;
 
 final class Changelog
 {
-    private const string PACKAGE = 'sirius/laravel-builder';
+    private const string PACKAGE = 'sirius/cruddy';
 
-    public function builder(): ?HtmlString
+    public function package(): ?HtmlString
     {
         $directory = InstalledVersions::isInstalled(self::PACKAGE)
             ? InstalledVersions::getInstallPath(self::PACKAGE)

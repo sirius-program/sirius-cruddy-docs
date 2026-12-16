@@ -11,7 +11,7 @@
     <p>Check actions, policies, translations, routes, shared traits and Blade views into source control with the resource. Include any application migrations it depends on. Review the generated permissions and run the feature and browser tests before release.</p>
 
     <h2 id="dependencies" tabindex="-1">Keep runtime dependencies</h2>
-    <p>Keep Livewire and Sirius UI in production dependencies. Include <code>diglactic/laravel-breadcrumbs</code> when using breadcrumb trails and <code>ezyang/htmlpurifier</code> when using Richtext. Leave Builder in <code>require-dev</code>.</p>
+    <p>Keep Livewire and Sirius UI in production dependencies. Include <code>diglactic/laravel-breadcrumbs</code> when using breadcrumb trails and <code>ezyang/htmlpurifier</code> when using Richtext. Leave Sirius Cruddy in <code>require-dev</code>.</p>
     <p>In a clean deployment build, install production dependencies and verify the registered routes.</p>
     @php
         $example = <<<'EXAMPLE'
@@ -20,7 +20,7 @@
             EXAMPLE;
     @endphp
     <x-docs-code language="Shell" :source="$example" />
-    <p>Build the frontend assets and open the resource as an authorized user in staging. Check a denied action and a successful save. Ensure custom code has no dependency on Builder at runtime.</p>
+    <p>Build the frontend assets and open the resource as an authorized user in staging. Check a denied action and a successful save. Ensure custom code has no dependency on Cruddy at runtime.</p>
 
     <h2 id="upgrade" tabindex="-1">Upgrade existing resources</h2>
     <p>After upgrading in development, compare published stubs, shared traits and translations against the new defaults. Preview saved configurations on the current schema, review the diff and rerun tests. Keep a previous application build available for rollback.</p>

@@ -10,7 +10,7 @@
 
     <h2 id="defaults" tabindex="-1">Choose controls</h2>
     <p>The wizard initially excludes <code>id</code>, names ending in <code>_at</code> and timestamp columns. Review each suggestion, including any mass assignment warning.</p>
-    <div class="builder-guide-table">
+    <div class="cruddy-guide-table">
         <table>
             <thead><tr><th>Column or choice</th><th>Suggested controls</th><th>Check before saving</th></tr></thead>
             <tbody>
@@ -28,7 +28,7 @@
     <h2 id="rules" tabindex="-1">Edit validation</h2>
     <p>Separate Laravel rules with a pipe. For a required title limited to 120 characters, use the following combined rules.</p>
     <x-docs-code language="Validation" source="required|string|max:120" />
-    <p>Nullable columns accept <code>null</code>. A non-nullable column with a database default can use <code>sometimes|required</code> to allow omission. Review the shared, Create and Update rules separately. Builder retains structured constraints such as uniqueness and foreign keys.</p>
+    <p>Nullable columns accept <code>null</code>. A non-nullable column with a database default can use <code>sometimes|required</code> to allow omission. Review the shared, Create and Update rules separately. The package retains structured constraints such as uniqueness and foreign keys.</p>
     <p>Livewire uses Laravel validation translations. Required inputs carry a visible asterisk. For passwords, customize the default <strong>Confirm {label}</strong> and leave the Update password blank to keep the current value.</p>
 
     <h2 id="options" tabindex="-1">Provide select options</h2>

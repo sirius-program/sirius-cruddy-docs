@@ -11,7 +11,7 @@
     @php
         $example = <<<'EXAMPLE'
             php artisan make:crud --check
-            php artisan sirius-builder:inspect --model=Book
+            php artisan sirius-cruddy:inspect --model=Book
             EXAMPLE;
     @endphp
     <x-docs-code language="Shell" :source="$example" />
@@ -19,7 +19,7 @@
 
     <h2 id="metadata" tabindex="-1">Read the inspection</h2>
     <p>Compare the discovered columns with the last applied migration. Check nullability, defaults, lengths, indexes, foreign keys and soft deletes. Inspection reads metadata without modifying schema or records.</p>
-    <x-docs-code language="Shell" source="php artisan sirius-builder:inspect --model=Book --json" />
+    <x-docs-code language="Shell" source="php artisan sirius-cruddy:inspect --model=Book --json" />
     <p>Use the JSON report for automation. It describes decisions, available field types, the schema fingerprint and breadcrumb targets. A saved wizard configuration has a separate format. Use <x-sirius::link :href="route('generation.saved-configurations')" wire:navigate>export</x-sirius::link> to create one.</p>
 
     <h2 id="differences" tabindex="-1">Review database differences</h2>
