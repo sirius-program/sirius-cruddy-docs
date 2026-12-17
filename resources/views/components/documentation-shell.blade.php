@@ -42,7 +42,7 @@
         <main id="main" class="cruddy-docs-main" tabindex="-1">
             <div id="docs-top" class="cruddy-docs-container" tabindex="-1">
                 <div @class(['cruddy-docs-article-grid' => count($navigation) > 0])>
-                    <article class="docs-content">{{ $slot }}</article>
+                    <article class="docs-content [&>.doc-next]:flex-row! [&>.doc-next]:justify-between [&>.doc-next]:mt-10">{{ $slot }}</article>
                     @if(count($navigation) > 0)
                         <aside class="cruddy-docs-page-navigation">
                             <x-documentation-toc :title="$title" :navigation="$navigation" />
