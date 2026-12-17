@@ -8,7 +8,7 @@
 - Verify fresh generation followed by `composer install --no-dev` and a fresh PHP process. Cover listing, details, translations, validation, rich-text sanitization, and mutations. Apply this boundary to all remaining phases. Existing generated resources are outside the release scope.
 
 
-Status: Phases 0–15 implemented. Local release verification is complete. Publication and deployment require a separate maintainer decision.
+Status: Phases 0–17 implemented. Global documentation search has passed local verification. Deployment requires a separate maintainer decision.
 
 Decision date: November 20, 2026.
 
@@ -558,6 +558,68 @@ Acceptance: release artifacts install cleanly, the documented matrix is backed b
 - [x] Test the inspection-to-import flow and installer. Add an English guide and cross-links.
 - [x] Verify the distributable ZIP, production boot without Cruddy and both project gates.
 
+### Phase 17 — Global documentation search
+
+Readers can search from the homepage or any guide and open the matching section directly. This phase belongs entirely to `sirius-cruddy-docs`. It adds no dependency or indexing step to applications that install Cruddy.
+
+#### Crawl and index the guides
+
+- [x] Add `php artisan docs:index` to render the canonical Blade pages registered in `App\Documentation::GROUPS` inside Laravel. Discover all registered pages on every run, including License and Changelog (20 pages at planning time). Skip the homepage and redirect aliases. Require no HTTP server or Blade source parsing.
+- [x] Extract the article from `article.docs-content`. Keep headings, prose, lists, tables, inline code and code blocks. Exclude navigation, breadcrumbs, table of contents, footer, next-page links, search controls, code headers and Copy buttons.
+- [x] Give each page introduction and each addressable section one result. Store the navigation group, page title, heading, canonical path and anchor alongside searchable prose and code. For example, **Installation → Publish configuration** opens `/getting-started/installation#publish-configuration`.
+- [x] Index both Changelog panels separately. Preserve the package or documentation tab in the destination so a direct link reveals the correct release notes even when both panels share a heading.
+- [x] Use dedicated search tables and SQLite FTS5 in the existing docs SQLite database. Check FTS5 support before indexing and return an actionable command error if unavailable.
+- [x] Dispatch one Laravel batch with one `IndexDocumentationPage` job per canonical page. Store the named Laravel route in `docs_search.route UNINDEXED`. All anchors and both Changelog tabs share their page's route, even when their URLs differ.
+- [x] Render and validate a page before starting its transaction. Delete the previous rows for that exact route and insert all replacement destinations directly into `docs_search`. Each successful page becomes searchable immediately. A failed write rolls back only that page.
+- [x] Allow other jobs to continue after a failure. Keep the previous results for failed pages and support individual retries. Prune destinations for retired routes only when all page jobs succeed, including any successful retries. Use the latest documentation batch in `job_batches` to prevent superseded workers and cleanup callbacks from modifying the index.
+- [x] Report the batch ID when queued. Use `--wait` for a blocking rebuild that exits with an error if the batch fails or is cancelled. Verify out-of-order completion, failed jobs, overlapping batches and rollback against SQLite.
+
+#### Match and rank results
+
+- [x] Support case-insensitive prefix searches, multiple words and technical terms. Preserve the original text for display. Normalize punctuation and compound identifiers so `instal` finds Installation and `soft delete` finds `SoftDeletes`. Keep `make:crud`, `--import`, `DefaultForm` and `sirius-cruddy-stubs` searchable.
+- [x] Treat input as literal search terms. Build a bounded, parameterized FTS5 query and handle quotes, punctuation and empty normalized input safely.
+- [x] Rank exact page titles first, then exact section headings, partial title or heading matches, code matches and finally prose. Use weighted FTS5 relevance (`bm25()`) within these priorities and return at most ten distinct destinations in a stable order.
+- [x] Offer a clickable **Did you mean?** suggestion from indexed vocabulary only when there are no matches and a close spelling exists, such as `instalation` → `Installation`. Keep the original query intact and never autocorrect commands, flags or class names.
+
+#### Build the shared search dialog
+
+- [x] Mount one reusable Livewire component on the homepage and in the documentation layout. Use a Sirius UI dialog, an input-style desktop header button with the platform shortcut and a compact mobile search icon. Support both themes.
+- [x] Open with the trigger or Ctrl+K / ⌘K and focus the input. Use arrow keys to move through results, Enter to open and Escape to dismiss and return focus. Make the active result and loading state accessible to keyboard and screen reader users.
+- [x] On an empty query, show up to five recent searches with a clear-history control and quick links to Installation, the CRUD wizard, configuration and AI Agent Skill. Keep history in browser `localStorage` only. Collect no server-side search analytics.
+- [x] Start searching at two characters with a 250 ms debounce. Show loading, no-results and unavailable states. Keep documentation navigation usable if the index is missing. Prevent stale responses from replacing newer results.
+- [x] Show the group and page path, section title and a short matching excerpt. Highlight terms safely in plain text and code. Include a compact keyboard shortcut guide.
+- [x] On selection, close the dialog and use Livewire navigation. Handle same-page anchors and cross-page visits, activate the correct Changelog tab, then scroll to, focus and briefly highlight the destination heading.
+
+#### Deployment and acceptance
+
+- [x] Add a dedicated Composer script that runs `php artisan docs:index`. Document the deployment step that invokes it automatically after dependencies, database migrations and production assets are ready. Keep the Artisan command available for manual rebuilds. No scheduled crawl is required.
+- [x] Add a docs GitHub Actions check that builds the index with real SQLite FTS5 and verifies a known section can be found. Keep the deployment instructions separate from the CI check.
+- [x] Cover registered page discovery, excluded UI text, both Changelog tabs, repeatable rebuilds, removed sections, rollback on failure, ranking, technical queries, typo suggestions, safe highlighting and the result limit with Pest.
+- [x] Verify desktop and mobile search in a browser across both themes. Exercise keyboard navigation, focus restoration, local history and clearing, loading and empty states, direct anchors and repeated Livewire visits.
+- [x] Document the search shortcuts, SQLite prerequisite, deployment order, manual rebuild and failure recovery. Update the docs changelog, run `composer test` and `npm run build` in the docs project, and record the verification results.
+
+**Acceptance** — A reader can search from either entry point and land on the relevant section or Changelog tab. Each guide remains searchable during a rebuild with its latest successful results. Readers may see results from different revisions while a batch is running or a page needs a retry.
+
+#### Deployment and recovery for docs maintainers
+
+The docs host needs PHP DOM and PDO SQLite with FTS5 enabled for both CLI and web requests. Keep the docs SQLite database on writable, persistent storage. Both processes must use the same database. Include the docs `CHANGELOG.md`, `LICENSE.md` and the installed Cruddy release in the build.
+
+Run these steps from the documentation project as part of each release before switching traffic. The repository includes a test workflow. The hosting provider or deployment pipeline must invoke the release script.
+
+```sh
+composer install --no-dev --optimize-autoloader --no-interaction
+npm ci
+composer deploy:docs
+```
+
+`composer deploy:docs` runs migrations, builds frontend assets and invokes `php artisan docs:index --wait`. This mode starts a temporary worker on a queue dedicated to that rebuild. It reports the final page and destination counts before deployment continues. CI uses the same mode. Confirm that searching for `Publish configuration` opens the matching Installation section.
+
+For routine updates, run `php artisan docs:index` or `composer docs:index`. With the database queue, the command returns after dispatching one job per guide. Keep `composer dev` or `php artisan queue:work` running on the default queue with access to the same SQLite database, views and compiled assets. Each job renders one guide internally without an HTTP server. The batch ID identifies its progress in `job_batches`. A newer rebuild supersedes outstanding work from the previous one.
+
+If a page job fails in the default queue, inspect `php artisan queue:failed` and the worker log for the route name. Fix the cause and use `php artisan queue:retry <uuid>` to retry that job while its batch is current. Use `php artisan queue:retry-batch <batch-id>` to retry all failed jobs in that batch. A successful retry replaces only its own route. The last successful job also removes retired routes. If a newer batch has started, let that batch finish instead.
+
+If a deployment rebuild exits with an error, stop the release. Check the reported page or step, PHP SQLite support, file permissions, migrations and the Vite asset manifest. Fix the cause and rerun `php artisan docs:index --wait` to process a fresh batch on its own temporary queue. Successful pages stay updated. Before the first page is available, readers can still use quick links and navigation.
+
 ## 6. Testing strategy
 
 | Layer | Main responsibility | Required examples |
@@ -569,7 +631,7 @@ Acceptance: release artifacts install cleanly, the documented matrix is backed b
 | Real-database integration | Actual schema and persistence behavior | Driver metadata, keys, constraints, enums, custom connections |
 | Generated-app feature | Actual generated code | Routes, policies, validation, writes, soft deletes, passwords |
 | Browser | Livewire/Sirius behavior | Both layouts, canonical values, dialog lifecycle, focus, errors |
-| Documentation app | Public documentation | Homepage, guides, navigation, responsive layouts and Sirius UI themes |
+| Documentation app | Public documentation | Homepage, guides, navigation, responsive layouts, Sirius UI themes, SQLite FTS5 indexing and search navigation |
 
 Use behavior-focused feature tests for framework interactions and unit tests for framework-independent logic. Follow existing project test conventions. Use factories where appropriate, create only necessary records, prevent unintended network calls, and keep time/randomness deterministic where they affect assertions. Do not mock the query builder to claim real database behavior.
 
@@ -884,3 +946,24 @@ Planning-only verification belongs in a separate note below; it does not complet
 - On Windows with PHP 8.3 and SQLite, the package passed 290 tests with 1,633 assertions. One native terminal test skipped on Windows. The generated resource suites passed 89 feature tests on PHP 8.3 and 30 browser tests on PHP 8.5.
 - The local release ZIP passed publication, generation, production cache and CRUD checks after Composer removed the development dependency. No package was published.
 - Docs passed 35 tests with 302 assertions and 16 browser tests with 381 assertions on PHP 8.5. The asset build succeeded. The external database matrix was not rerun.
+
+### Phase 17 — Global documentation search (December 17, 2026)
+
+- Ran the new migration against the existing docs SQLite database. The Artisan rebuild and the local Composer deployment script indexed 20 pages and 87 distinct destinations, including both Changelog tabs.
+- Verified the CI search query locally against the rebuilt database. The GitHub-hosted job and production deployment have not run as part of this verification.
+- On Windows with PHP 8.5, Composer validation passed. `composer test` passed 17 tests with 313 assertions, including real SQLite FTS5 lookups and rollback after a simulated write failure. Pint, PHPStan and Rector passed.
+- `composer test:browser` passed 18 tests with 369 assertions. Chromium covered desktop and mobile layouts, keyboard navigation, history, suggestions, safe code highlighting, missing indexes and Changelog deep links.
+- `npm run build` succeeded with warnings about optional font optimization and the JavaScript bundle size.
+
+### Phase 17 — Initial queued indexing verification (December 17, 2026, superseded by per-page updates)
+
+- Verified a new SQLite database with the command and workers in separate processes. Dispatch created 20 queued jobs. After one job, 19 remained and one page was staged. Completion published 87 destinations, cleared staging and left no pending or failed jobs.
+- Verified that out-of-order jobs, an interrupted batch and a newer rebuild preserve the last complete index until publication. The deployment script processed its own queue and the local CI search check found the expected section.
+- `composer test` passed 19 tests with 347 assertions. All four documentation search browser tests passed with 32 assertions.
+
+### Phase 17 — Direct per-page indexing (December 17, 2026)
+
+- Updated the unreleased FTS5 creation migration and upgraded the local SQLite index in a transaction. All 87 destinations retained their content and received a route. Removed the obsolete staging table, its migration file and its migration history entry.
+- Verified a fresh SQLite installation with separate command and worker processes. The first completed job made five destinations searchable while 19 jobs remained queued. The final index contained 87 distinct paths across 20 routes with no missing route values or failed jobs.
+- Exercised page-level rollback, retries, stale-route cleanup and overlapping batches. The docs suite passed 20 tests with 358 assertions. All four search browser tests passed with 32 assertions.
+- Ran `composer deploy:docs` and the CI search check locally. The build completed with optional font optimization and bundle size warnings. SQLite integrity checks passed.

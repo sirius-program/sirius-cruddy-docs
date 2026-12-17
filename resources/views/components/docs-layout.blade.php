@@ -31,6 +31,7 @@
                     <span>Sirius <strong>Cruddy</strong><small>FOR LARAVEL PHP</small></span>
                 </a>
                 <nav aria-label="Main navigation" class="main-nav">
+                    <livewire:documentation-search />
                     <a href="{{ route('docs') }}" wire:navigate @if($section !== null) aria-current="page" @endif>Documentation</a>
                     <a href="https://github.com/sirius-program/sirius-cruddy" class="source-link">GitHub <span aria-hidden="true">↗</span></a>
                     <x-sirius::button variant="ghost" size="sm" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">

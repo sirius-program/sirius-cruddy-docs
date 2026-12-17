@@ -1,4 +1,5 @@
 import '../../vendor/sirius/ui/dist/sirius.js';
+import './search.js';
 
 const media = window.matchMedia('(prefers-color-scheme: dark)');
 let selected = null;

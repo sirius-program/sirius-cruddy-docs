@@ -31,10 +31,13 @@
                 <x-sirius::button variant="ghost" icon="heroicon-o-bars-3" class="cruddy-docs-mobile-toggle" data-sir-dialog-open="docs-navigation" aria-controls="docs-navigation" aria-label="Open navigation" />
                 <div>
                     <p class="cruddy-docs-title">{{ $title }}</p>
-                    {{ \Diglactic\Breadcrumbs\Breadcrumbs::view('partials.breadcrumbs') }}
+                    {{ \Diglactic\Breadcrumbs\Breadcrumbs::view('partials.breadcrumbs', $section) }}
                 </div>
             </div>
-            <x-sirius::button variant="ghost" size="sm" data-theme-toggle disabled aria-label="Toggle color theme" aria-pressed="false" icon="heroicon-o-sun" />
+            <div class="flex items-center gap-1 sm:gap-3">
+                <livewire:documentation-search />
+                <x-sirius::button variant="ghost" size="sm" data-theme-toggle disabled aria-label="Toggle color theme" aria-pressed="false" icon="heroicon-o-sun" />
+            </div>
         </header>
         <main id="main" class="cruddy-docs-main" tabindex="-1">
             <div id="docs-top" class="cruddy-docs-container" tabindex="-1">

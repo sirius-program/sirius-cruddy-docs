@@ -4,6 +4,8 @@
 
 @import '../../vendor/sirius/ui/dist/sirius.css';
 
+@import './search.css';
+
 @source '../views';
 
 /* Browser fixtures generate their Blade views outside the application. */
@@ -109,7 +111,7 @@ a:focus-visible, button:focus-visible {
     color: var(--sir-color-primary);
 }
 
-.main-nav button {
+.main-nav > button {
     border-left: 1px solid var(--sir-color-border);
     border-radius: 0;
     padding-left: 20px;
@@ -624,7 +626,7 @@ h3 {
         display: none;
     }
 
-    .main-nav button {
+    .main-nav > button {
         padding-left: 10px;
     }
 

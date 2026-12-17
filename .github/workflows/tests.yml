@@ -29,6 +29,7 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: '8.5'
+          extensions: dom, pdo_sqlite
           tools: composer:v2
           coverage: none
 
@@ -39,6 +40,22 @@ jobs:
 
       - name: Setup Application
         run: composer setup
+
+      - name: Rebuild and verify the documentation search index
+        env:
+          QUEUE_CONNECTION: database
+        run: |
+          php artisan docs:index --wait
+          php <<'PHP'
+          <?php
+          require 'vendor/autoload.php';
+          $app = require 'bootstrap/app.php';
+          $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+          $response = $app->make(App\Support\Search\SearchIndex::class)->search('Publish configuration');
+          if (($response['results'][0]->path ?? null) !== '/getting-started/installation#publish-configuration') {
+              throw new RuntimeException('SQLite FTS5 failed to find the configuration guide.');
+          }
+          PHP
 
       - name: Run CI Checks
         run: composer ci:check
