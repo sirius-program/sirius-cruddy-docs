@@ -19,14 +19,15 @@
     <ul>
         <li>PHP 8.3 or newer</li>
         <li>Laravel ^12.61.1 or ^13.12.0</li>
-        <li>Livewire 4 and Sirius UI ^0.1.2</li>
+        <li>Livewire 4, Sirius UI ^0.1.4 and Sirius Utils ^2.0</li>
+        <li>PHP extensions <code>intl</code>, <code>mbstring</code> and <code>openssl</code></li>
         <li>A configured database connection and an existing models directory</li>
     </ul>
 
     <h2 id="install-package" tabindex="-1">Install the development package</h2>
     <p>Run these commands from your Laravel application root. Composer installs the latest compatible release of <x-sirius::link href="https://packagist.org/packages/sirius/cruddy">Sirius Cruddy</x-sirius::link> from Packagist.</p>
     @include('partials.code.install-dev-package')
-    <p>Laravel discovers the provider automatically. Cruddy generates your files during development. The generated screens use Sirius UI in production, so keep it in <code>require</code> and configure its assets before deploying with <code>composer install --no-dev</code>.</p>
+    <p>Laravel discovers the provider automatically. Your application must list both <code>sirius/ui</code> and <code>sirius/utils</code> in <code>require</code>. Cruddy checks both packages before generation. A development-only installation would leave the generated screens without their dependencies after <code>composer install --no-dev</code>.</p>
     <p>For rich text, also run <code>composer require ezyang/htmlpurifier</code>. Resources that generate breadcrumb routes require <code>diglactic/laravel-breadcrumbs</code> in production.</p>
 
     <h2 id="check-application" tabindex="-1">Check your application</h2>

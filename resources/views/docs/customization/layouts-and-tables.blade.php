@@ -13,6 +13,9 @@
     <p>Check which fields appear in the table, detail and form. Keep secrets out of visible columns and search. Generated edit forms leave passwords blank.</p>
 
     <h2 id="columns" tabindex="-1">Adjust the table</h2>
+    <p>Tables and details share <code>DisplaysFields</code>. Sirius Utils formats numbers with the active Laravel locale. Numeric identifiers stay ungrouped. Date objects keep their timezone and existing formats. Raw time strings pass through unchanged.</p>
+    <p>Currency fields use the locale's region, such as IDR for <code>id_ID</code> or USD for <code>en_US</code>. A language without a region uses <code>sirius-utils.fallback_currency</code> (USD by default). Changing the locale changes the currency label without converting the amount. For a fixed denomination, customize the trait before switching locales.</p>
+    <p>These display rules leave form inputs, validation, filters and stored values unchanged.</p>
     <p>Open <code>ResourceTable</code> in the resource's Livewire folder. Its <code>FIELDS</code> metadata describes labels, types, search and sorting. Review the effect on detail views that use the same fields.</p>
     <p>Override <code>columns()</code> or <code>filters()</code> on this class for one resource. To give longer row controls more room, override the width.</p>
     @php

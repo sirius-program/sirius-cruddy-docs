@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b29ff9af9bf150af41a34da951fea476",
+    "content-hash": "9e78e40c0aad1ba0e56710a44f1001ad",
     "packages": [
         {
             "name": "blade-ui-kit/blade-heroicons",
@@ -3873,16 +3873,16 @@
         },
         {
             "name": "sirius/ui",
-            "version": "v0.1.2",
+            "version": "v0.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sirius-program/sirius-ui.git",
-                "reference": "953f5df5539e5d4687d2601904d5aa9503b14042"
+                "reference": "d3589a67509f727d81a676057b7be4aa1303e7ef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sirius-program/sirius-ui/zipball/953f5df5539e5d4687d2601904d5aa9503b14042",
-                "reference": "953f5df5539e5d4687d2601904d5aa9503b14042",
+                "url": "https://api.github.com/repos/sirius-program/sirius-ui/zipball/d3589a67509f727d81a676057b7be4aa1303e7ef",
+                "reference": "d3589a67509f727d81a676057b7be4aa1303e7ef",
                 "shasum": ""
             },
             "require": {
@@ -3900,7 +3900,7 @@
                 "peckphp/peck": "^0.3.0",
                 "pestphp/pest": "^4.0",
                 "pestphp/pest-plugin-laravel": "^4.0",
-                "rector/rector": "^2.1"
+                "rector/rector": "2.9.5"
             },
             "type": "library",
             "extra": {
@@ -3943,7 +3943,7 @@
                 "issues": "https://github.com/sirius-program/sirius-ui/issues",
                 "source": "https://github.com/sirius-program/sirius-ui"
             },
-            "time": "2026-12-05T08:38:14+00:00"
+            "time": "2026-12-17T11:52:19+00:00"
         },
         {
             "name": "symfony/clock",

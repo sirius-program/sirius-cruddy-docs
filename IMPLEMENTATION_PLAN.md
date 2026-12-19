@@ -2,13 +2,13 @@
 
 ## Development-only generator and production acceptance
 
-- Install Cruddy with `composer require --dev sirius/cruddy`. Require Sirius UI in production, HTML Purifier for rich text, and Diglactic for active breadcrumb routes. Check production dependencies before writing and show the relevant Composer commands.
+- Install Cruddy with `composer require --dev sirius/cruddy`. Require Sirius UI and Sirius Utils in production, HTML Purifier for rich text, and Diglactic for active breadcrumb routes. Check production dependencies before writing and show the relevant Composer commands.
 - Generate one application-owned display trait with all display formatters and pass each resource's fields explicitly. Generate only the write-side validation/conversion methods needed by reviewed fields. Generated PHP, Blade, and routes must run without Cruddy classes, configuration, or translation namespaces.
 - Add `lang/en/sirius-crud.php` on first generation. Share it across resources and preserve application edits.
 - Verify fresh generation followed by `composer install --no-dev` and a fresh PHP process. Cover listing, details, translations, validation, rich-text sanitization, and mutations. Apply this boundary to all remaining phases. Existing generated resources are outside the release scope.
 
 
-Status: Phases 0–17 implemented. Global documentation search has passed local verification. Deployment requires a separate maintainer decision.
+Status: Phases 0–18 implemented. The Sirius Utils integration has passed local verification. Deployment requires a separate maintainer decision.
 
 Decision date: November 20, 2026.
 
@@ -39,7 +39,8 @@ The owner corrected the original PHP requirement and requested compatibility ali
 | PHP | `^8.3` |
 | Laravel / required Illuminate components | `^12.61.1 || ^13.12.0` |
 | Livewire | `^4.0` |
-| UI | Required `sirius/ui` dependency, using an actual released version compatible with the matrix above |
+| UI | `sirius/ui` ^0.1.4 |
+| Display formatting | `sirius/utils` ^2.0 with PHP intl, mbstring and openssl |
 | Databases | MySQL, MariaDB, PostgreSQL, SQLite |
 | Tests | Pest, with compatible framework/Testbench/browser-plugin versions selected per supported runtime |
 
@@ -620,6 +621,14 @@ If a page job fails in the default queue, inspect `php artisan queue:failed` and
 
 If a deployment rebuild exits with an error, stop the release. Check the reported page or step, PHP SQLite support, file permissions, migrations and the Vite asset manifest. Fix the cause and rerun `php artisan docs:index --wait` to process a fresh batch on its own temporary queue. Successful pages stay updated. Before the first page is available, readers can still use quick links and navigation.
 
+### Phase 18 — Sirius Utils in generated resources
+
+- [x] Require `sirius/utils` ^2.0 in Cruddy. Require both `sirius/ui` and `sirius/utils` directly in the consuming application's production dependencies. Check the manifest and available lock file before generation and report missing install commands.
+- [x] Format numbers, currency and date objects in the shared `DisplaysFields` trait for tables and details in Pages and Dialogs. Preserve IDs, scale, date formats, timezones and raw time strings.
+- [x] Infer currency from the active Laravel locale's region. Use the Utils fallback currency for regionless locales. Keep forms, phone handling, validation, filters and stored data unchanged.
+- [x] Preserve existing traits and published stubs. Document manual upgrades, runtime extensions and the development-only generator boundary.
+- [x] Verify the generated screens, dependency checks and production installation without Cruddy.
+
 ## 6. Testing strategy
 
 | Layer | Main responsibility | Required examples |
@@ -967,3 +976,9 @@ Planning-only verification belongs in a separate note below; it does not complet
 - Verified a fresh SQLite installation with separate command and worker processes. The first completed job made five destinations searchable while 19 jobs remained queued. The final index contained 87 distinct paths across 20 routes with no missing route values or failed jobs.
 - Exercised page-level rollback, retries, stale-route cleanup and overlapping batches. The docs suite passed 20 tests with 358 assertions. All four search browser tests passed with 32 assertions.
 - Ran `composer deploy:docs` and the CI search check locally. The build completed with optional font optimization and bundle size warnings. SQLite integrity checks passed.
+
+### Phase 18 — Sirius Utils in generated resources
+
+- Verified US and Indonesian locale formatting in generated tables and detail screens for Pages and Dialogs. Covered numeric identifiers, high-precision decimals, a regionless locale, date objects and raw time strings. Verified that missing production dependencies stop generation.
+- The package suite passed 293 tests with one skipped. The generated Pest suite passed 89 feature tests and 30 browser tests. The deployment and release probes verified generation, production formatting and CRUD after installing without development packages.
+- The docs suite passed 20 tests. The frontend build and the browser check for copying the installation commands passed.

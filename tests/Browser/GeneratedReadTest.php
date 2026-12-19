@@ -60,7 +60,7 @@ it('searches the generated index and opens the selected record', function (Layou
     try {
         $files->ensureDirectoryExists($temporary . '/routes');
         $files->put($temporary . '/routes/web.php', "<?php\n");
-        $files->put($temporary . '/composer.json', json_encode(['require' => ['sirius/ui' => '0.1.2']], JSON_THROW_ON_ERROR));
+        $files->put($temporary . '/composer.json', json_encode(['require' => ['sirius/ui' => '^0.1.4', 'sirius/utils' => '^2.0']], JSON_THROW_ON_ERROR));
         app()->setBasePath($temporary);
         app()->useLangPath($temporary . '/lang');
 

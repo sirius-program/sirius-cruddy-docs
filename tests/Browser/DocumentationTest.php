@@ -78,7 +78,7 @@ it('copies exact multiline code and keeps copy feedback local to its block', fun
 
     $page->click(':nth-child(1 of [data-docs-code]) [data-copy-code]')->assertSeeIn(':nth-child(1 of [data-docs-code]) [data-copy-label]', 'Copied');
 
-    expect($page->script('window.copiedCode'))->toBe("composer require sirius/ui\ncomposer require --dev sirius/cruddy");
+    expect($page->script('window.copiedCode'))->toBe("composer require sirius/ui sirius/utils\ncomposer require --dev sirius/cruddy");
     $page->assertSeeIn(':nth-child(2 of [data-docs-code]) [data-copy-code]', 'Copy')->assertNoJavaScriptErrors();
 });
 
